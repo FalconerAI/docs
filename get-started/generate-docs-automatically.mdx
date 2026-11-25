@@ -5,52 +5,42 @@ sidebar:
   order: 2
 ---
 
-Falconer Generates creates a complete set of documentation from your codebase -- so you're not starting from a blank page.
+Falconer Generate creates a complete set of docs from your codebase -- so you're not starting from a blank page.
 
-Connect a GitHub repo, define the folder and doc structure you want, and Falconer writes every page for you in the background.
+Connect a GitHub repo, choose what your docs should cover, and Falconer plans the structure and writes every page for you in the background.
 
 ## Prerequisites
 
+Before you begin, have: 
+
 - A connected GitHub repository (go to **Integrations** in the bottom-left menu to connect one)
-- Starter plan (1 doc set) or Pro plan (multiple doc sets)
+- The Falconer Starter plan (1 doc set) or Pro plan (multiple doc sets)
 
 ## Start Generate
 
-Two ways to kick off a docs generation:
+There are two ways to kick off a docs generation:
 
-- **Quick setup** -- during onboarding, after you connect a GitHub repo, Falconer offers a one-click option to generate a default doc set. Select a repository and click **Generate**. This creates five starter docs (Project overview, Get started, Architecture overview, Contributing guide, and Glossary) inside an Engineering folder.
-- **Generate** -- right-click **Company documents** in the left sidebar and choose **Generate documentation**. This opens the full dialog where you can customize the folder structure before generating.
+- **During onboarding** -- on the **Generate docs from your code** step, select a repository, choose what the docs should help people do, and click **Generate docs**.
+- **From the sidebar** -- right-click **Company documents** in the left sidebar (or click `...` next to it) and choose **Generate**. This opens the **Generate documentation** dialog.
 
-## Build the doc tree
+## Configure your docs
 
-The Generate modal opens with a suggested folder and doc structure. You can customize it before generating:
+In the **Generate documentation** dialog, configure what Falconer should write:
 
-- **Select a repository** -- use the dropdown in the top-right corner to choose which connected repo Falconer should read from. A green dot means the repo is fully indexed; an orange pulsing dot means indexing is still in progress.
-- **Add folders** -- click **Add folder** to create a new top-level folder, or use the folder menu to nest a subfolder.
-- **Add docs** -- inside any folder, add a document. Give it a **title** (required) and an optional **description** that tells Falconer what the doc should cover.
-- **Rename or delete** -- click any folder or doc name to edit it. Delete items you don't need.
-
-The modal footer shows a running count of documents against the per-generation limit. Every folder must contain at least one document, and every document needs a title.
-
-### Default doc set
-
-If you don't customize, Falconer starts with these five docs under an **Engineering** folder:
-
-| Document | Description |
-| --- | --- |
-| **Project overview** | What the project does, why it exists, and who it's for |
-| **Get started** | Step-by-step setup: prerequisites, installation, environment config, first local run |
-| **Architecture overview** | System structure, major components, data flow, tech stack, key design decisions |
-| **Contributing guide** | Contributor workflow, PR expectations, branching conventions, coding standards |
-| **Glossary** | Domain-specific terms, acronyms, and project jargon |
-
-You can add, remove, or rename any of these before generating.
+- **Repository** -- choose which connected GitHub repository Falconer should read from.
+- **Space** -- if your organization uses Spaces, select the destination Space where the generated docs should live.
+- **What should these docs help people do?** -- select one or more purposes:
+  - **Understand the codebase** (selected by default) -- project purpose, architecture, and key concepts.
+  - **Onboard developers** -- local setup, tests, and first contributions.
+  - **Use APIs or SDKs** -- installation, authentication, and usage examples.
+  - **Deploy and operate** -- configuration, deployment, and troubleshooting.
+- **Add instructions** (optional) -- check **Add instructions** to specify who the docs are for or what topics to focus on (for example, *Help backend engineers debug failed ingestion jobs*).
 
 ## Generate
 
-Click **Generate** to start. If the repository is still indexing, Falconer waits for indexing to finish first. It then writes each document in the background by inspecting your actual codebase with code search. A progress overlay tracks how many docs have been created.
+Click **Generate documentation** to start. Falconer inspects your repository, plans a tailored outline of up to 10 pages organized into folders, and writes each document in the background. A progress overlay tracks the generation status.
 
-Once generation completes, the new docs appear in your sidebar under the folder structure you defined.
+Once generation completes, the new folders and documents appear in your sidebar.
 
 ## FAQ
 
@@ -60,4 +50,4 @@ Both. This is a great way to start with a high-quality doc set with nothing but 
 
 **Can I customize the auto-generated docs?**
 
-Yes, in a couple of ways. You can define the docs structure before generating the docs. And you can edit them after they're published.
+Before generating, you can select the purposes your docs should cover and add custom instructions to guide the outline and focus. After generation completes, you can edit, rename, or move any of the pages and folders in your workspace.
