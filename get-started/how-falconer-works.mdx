@@ -15,10 +15,12 @@ Falconer works in three stages: connect, understand, and act.
 
 Falconer connects to the tools where your team already works:
 
-- **GitHub**: code repositories, pull requests, and commit history
-- **Slack**: public-channel messages across your connected workspace, searched on demand
-- **Linear**: tasks, issues, and project status
-- **Notion, Google Docs, and Confluence**: existing documentation
+- **GitHub and Bitbucket**: code repositories, pull requests, and commit history
+- **Slack**: public channels across your connected workspace, plus private channels and DMs you can access with your connected personal account, searched on demand
+- **Linear, Jira, and Asana**: tasks, issues, and project status
+- **Notion, Google Drive, Google Workspace, Confluence, Slab, and Zendesk**: existing documentation and help center articles
+- **Granola and Gmail**: meeting notes, transcripts, and email threads
+- **Databases and MCP servers**: PostgreSQL, MySQL, and remote MCP tools
 
 Once [connected](/set-up/connect-sources), Falconer continuously indexes synced sources and accesses live sources on demand so its knowledge stays current as your codebase and team evolve.
 
@@ -36,10 +38,11 @@ Together, these three layers let Falconer answer questions like *"What does the 
 
 Falcon is the AI agent that sits on top of the knowledge base. It can:
 
-- **[Answer questions](/ask/ask-questions-in-slack)**: search relevant connected sources and return cited answers
-- **[Write documentation](/write/write-a-doc)**: generate docs grounded in your actual code, tasks, and existing docs
-- **[Keep docs up to date](/update/keep-docs-in-sync-with-prs)**: when a PR merges, Falcon detects which documents are affected and proposes updates for your review
-- **[Work where you are](/update/update-docs-from-slack)**: available in the Falconer editor (type **/** anywhere), on the homepage, and directly in Slack (`@Falcon`)
+- [**Answer questions**](/ask/ask-questions-in-slack): search relevant connected sources and return cited answers
+- [**Write documentation**](/write/write-a-doc): generate docs grounded in your actual code, tasks, and existing docs
+- [**Keep docs up to date**](/update/auto-update-docs): when a PR merges, Falcon detects which documents are affected and updates them automatically or holds a draft for your review
+- [**Audit knowledge health**](/knowledge-health/overview): scan your docs, code, and connected tools for contradictions, stale pages, coverage gaps, redundancy, and code drift
+- [**Work where you are**](/update/update-docs-from-slack): available in the Falconer editor (type **/** anywhere), on the homepage, in Slack (`@Falcon`), and in Claude, ChatGPT, Cursor, or Codex CLI through [MCP and the CLI](/mcp-and-cli/connect)
 
 Every response includes citations so you can verify where the information came from.
 
@@ -47,8 +50,8 @@ Every response includes citations so you can verify where the information came f
 
 Falconer has its own document editor for writing and publishing documentation. Start from scratch or let Falcon draft a document based on your connected sources.
 
-Documents are organized into collections: either private (visible only to you) or company-wide (searchable by your whole team).
+Documents live in your private section (visible only to you) or in shared [Spaces](/organize/spaces): a default **Company space** open to your organization, plus separate spaces for teams or projects with their own access controls. You can also keep a space in [two-way sync with a GitHub repository](/two-way-sync/overview) or publish it as a [public documentation site](/public-docs/overview).
 
 ## The self-updating loop
 
-The core idea behind Falconer is that documentation should stay in sync with your codebase automatically. When code changes, Falconer detects which docs are affected and Falcon drafts proposed updates, then notifies the document owner to accept, review, or reject them -- keeping your knowledge base accurate without manual effort.
+The core idea behind Falconer is that documentation should stay in sync with your codebase automatically. When a pull request merges, [auto-update](/update/auto-update-docs) detects which docs are affected and either applies the changes directly in **Full self-driving mode** or holds a draft in **Review mode** for the document owner and reviewers to accept, edit, or reject. Alongside PR-triggered updates, [Knowledge Health](/knowledge-health/overview) scans across your sources to catch contradictions, staleness, and gaps.
