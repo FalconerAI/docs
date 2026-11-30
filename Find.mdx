@@ -117,6 +117,10 @@ Falcon searches the same findings shown on the Knowledge Health page and reports
 
 Connect the Falconer MCP server to Claude Code, Cursor or Codex to look up findings and fix docs from your editor. See the [MCP quickstart](/mcp-and-cli/quickstart).
 
+### From the command line
+
+With the Falconer CLI installed and signed in, run `falconer kh summary` to see the score and open findings. Use `falconer kh findings list <category>`, `falconer kh findings get <finding-key>` and `falconer kh findings update <finding-key> --status resolved|ignored` to browse, inspect and triage findings. Add `--owner <email>` or `--clear-owner` to change the owner.
+
 ## Share a report
 
 Send your findings to the people who own the affected docs.
