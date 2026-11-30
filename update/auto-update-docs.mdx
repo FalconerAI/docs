@@ -12,7 +12,7 @@ Turn on auto-update for any document and Falconer will keep it current, automati
 - **Pro subscription:** sign up for a free trial at <https://falconer.com/pricing>
 - **GitHub integration:** GitHub App installed with repositories connected to Falconer so Falconer can detect updates
 - **Slack integration (optional):** Falconer agent connected with DM permissions enabled to receive notifications in Slack. Notifications also appear in your Falconer inbox.
-- **Owner or reviewer:** document owners and auto-update reviewers receive notifications (document creators are owners by default)
+- **Author or reviewer:** document authors and auto-update reviewers receive notifications (document creators are authors by default). To add or change authors, see [Share a doc](/use-cases/manage-permissions/share-a-doc).
 - **Document placement:** auto-update works on documents in your company navigation or the Files view. Documents in a private section are excluded.
 
 ## Enable auto-update
@@ -39,7 +39,7 @@ When a pull request merges in a connected repository:
 
 1. Falconer search identifies impacted documents
 2. Falconer proposes edits for the impacted document
-3. Document owners and auto-update reviewers are notified in their Falconer inbox and by Slack DM, with a summary and action buttons
+3. Document authors and auto-update reviewers are notified
 
 ![](/images/auto-update-notification.png)
 
@@ -49,14 +49,14 @@ A[Pull request merges] --> B[Falconer finds impacted docs]
 B --> C[Falconer drafts edits]
 C --> D{"Update<br/>mode"}
 D -->|Full self-driving| E[Changes applied to published doc]
-D -->|Review| F[Draft held for owner review]
+D -->|Review| F[Draft held for author review]
 E --> G{"Notification<br/>cadence"}
 F --> H{"Notification<br/>cadence"}
 G -->|Immediate| G1[Notification sent right away]
 G -->|Digest| G2[Bundled into a digest]
 H -->|Immediate| H1[Notification sent right away]
 H -->|Digest| H2[Bundled into a digest]
-H1 --> J{"Doc owner<br/>action"}
+H1 --> J{"Doc author<br/>action"}
 H2 --> J
 J -->|Accept| K[Draft applied to published doc.<br/>Slack confirms with link.]
 J -->|Review| L[Open in Falconer editor with inline diff.<br/>Accept or reject all or selected changes.]
@@ -67,7 +67,7 @@ J -->|Reject| M[Draft discarded.<br/>No changes made.]
 
 When you enable auto-update, the default mode is **Full self-driving mode**. Falconer applies changes to the document immediately without a review step.
 
-You can switch to **Review mode** in the Details panel. In this mode, Falconer holds proposed changes for review and notifies the document owner and auto-update reviewers.
+You can switch to **Review mode** in the Details panel. In this mode, Falconer holds proposed changes for review and notifies the document authors and auto-update reviewers.
 
 A document can also get its mode from its folder or Space. See [Update modes and reviewers](/update/auto-update-folders-and-spaces#update-modes-and-reviewers).
 
@@ -79,7 +79,7 @@ When multiple pull requests affect the same document before you’ve reviewed pe
 
 **Not receiving notifications**
 
-- Confirm you are the document owner or an auto-update reviewer
+- Confirm you are a document author or an auto-update reviewer
 - Check that Slack DM permissions are enabled for the Falconer bot
 - Verify the GitHub integration is active and the repository is connected
 
