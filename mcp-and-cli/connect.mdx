@@ -64,6 +64,18 @@ Follow the browser sign-in flow. If port `49152` is unavailable, change it to an
 
 ![Claude Code MCP settings showing Falconer connected](/images/falconer-mcp-claude-code-connected.png)
 
+## ChatGPT
+
+Falconer is officially listed in the ChatGPT plugin directory, so you can install it from there in a few clicks, with no MCP server to configure.
+
+[Add to ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ad6a514f43081918327fddada3cbcd7?search=Falconer&q=Falconer)
+
+1. Open [Falconer in the ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ad6a514f43081918327fddada3cbcd7?search=Falconer&q=Falconer), or open **Plugins** in the ChatGPT sidebar and search for `Falconer`.
+2. Click **+** next to Falconer.
+3. Sign in to Falconer and approve the connection when ChatGPT asks for authorization.
+
+After you connect, ask ChatGPT to search, read, create, or update your Falconer documents.
+
 ## Cursor
 
 Falconer supports both Cursor surfaces: add Falconer to the Cursor app for editor workflows, or configure Cursor Agent for agent sessions.
@@ -143,6 +155,8 @@ For Cursor Agent, remove Falconer from Cursor Agent MCP settings.
 
 For Claude web, remove or disconnect the Falconer custom connector from Claude web connector settings.
 
+For ChatGPT, open **Plugins** in the ChatGPT sidebar and remove Falconer. ChatGPT does not appear in Connected accounts yet, so removing the plugin is how you disconnect it.
+
 For other clients, remove Falconer using that client's MCP documentation.
 
 ## Troubleshooting
@@ -153,4 +167,4 @@ For other clients, remove Falconer using that client's MCP documentation.
 | The client says authentication is required | Reconnect Falconer and complete the browser OAuth flow. |
 | The client cannot choose an organization | Ask it to call `list_organizations`, then use the returned `organizationId`. |
 | The token expired or was revoked | Reconnect Falconer from your MCP client. |
-| Your client does not support Falconer MCP | Use Claude web, Claude Code, Codex CLI, Cursor, or another client that supports HTTP MCP. You can also use the Falconer CLI for direct command-line access. |
+| Your client does not support Falconer MCP | Use ChatGPT, Claude web, Claude Code, Codex CLI, Cursor, or another client that supports HTTP MCP. You can also use the Falconer CLI for direct command-line access. |
