@@ -34,6 +34,8 @@ If only one organization is available, your client can usually omit `organizatio
 
 ## Settings, account and billing
 
+`read_settings` and `edit_settings` also support a `knowledge-health` scope for the organization’s Knowledge Health settings: schedule, scanned and excluded sources (spaces, repositories and connected apps), finding categories, and the setup of the latest run. The schedule and the excluded sources are editable, one source per add or remove; everything else is set by Falconer admins. It's readable and editable by organization owners, and by members once a Falconer admin lets members edit Knowledge Health settings.
+
 | Tool | What it does |
 | --- | --- |
 | `read_settings` | Reads one settings scope: `user` (display name, model, thinking effort, notification preferences), `document` (a document or skill by uuid), `org` (name, description, defaults) or `account` (plan, credit balance and packs, auto-reload, trial state, seats, pricing, available offer, and the setup steps a new workspace still has open). Every key reports its value, allowed values and whether it is editable. |
@@ -139,6 +141,8 @@ Tools for managing a space's [docs site](/public-docs/overview). Publishing, set
 ## Knowledge Health
 
 Tools for reading and triaging your organization’s [Knowledge Health](/knowledge-health/find-issues/work-from-slack-and-mcp) findings from an MCP client.
+
+To see how Knowledge Health is set up, including its schedule, which sources it scans or excludes, and what the latest run covered, read the `knowledge-health` scope with `read_settings`. You can change the schedule and source exclusions the same way with `edit_settings`.
 
 | Tool | What it does |
 | --- | --- |
