@@ -80,3 +80,12 @@ Create or update docs:
 falconer create -f runbook.md
 falconer content replace <document-id> --old "staging-v1" --new "staging-v2"
 ```
+
+Read Falconer product and document guidance:
+
+```bash
+falconer knowledge list
+falconer knowledge read <topic>
+```
+
+No login is required. Topics include `document-format`, `document-components`, `html-components`, and `diagrams`. Add `--json` to get JSON output.
