@@ -89,3 +89,17 @@ Create or update docs:
 falconer create -f runbook.md
 falconer content replace <document-id> --old "staging-v1" --new "staging-v2"
 ```
+
+Work with Knowledge Health findings:
+
+```bash
+falconer kh summary
+falconer kh findings list <contradiction|gap|redundancy|freshness|staleness|drift> [--severity <critical|moderate|minor>] [--offset <n>] [--limit <n>] [--titles]
+falconer kh findings get <finding-key>
+falconer kh findings update <finding-key> [--status <resolved|ignored>] [--owner <email>|--clear-owner]
+```
+
+- `kh summary` shows the score, open findings by category, severity and source, the change since the previous run, the last and next run, and the top findings.
+- `kh findings list` lists open findings in one category with the documents, external pages and pull requests each cites. `--titles` lists only keys, severities and titles.
+- `kh findings get` shows one finding with its claims, root cause, evidence, code, pull requests, suggested diff and owners.
+- `kh findings update` resolves or ignores a finding, or sets or clears its owner.
