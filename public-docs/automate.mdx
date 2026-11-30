@@ -36,7 +36,7 @@ Pages created through the file tools follow the same rules as pages created in t
 
 1. `trigger_docs_build` starts a build. Pass `autoPublish` to publish as soon as it succeeds, which is what **Publish site** does in the app.
 2. Poll `get_docs_build` until the status is `succeeded` or `failed`. Search indexing is reported separately on the build and finishes after it.
-3. `get_docs_broken_links` lists what the build found, the same list as **Issues**.
+3. `get_docs_broken_links` lists what the build found, the same list as the **Checks** tab.
 4. `request_docs_preview` builds a private preview of the current content; poll `get_docs_preview` for the URL, which opens for signed-in owners.
 5. `publish_docs_build` makes a build live. Pass an older build id to roll back, and `force` to publish before indexing has finished.
 6. `unpublish_docs_site` takes the site offline. `list_docs_builds` lists builds, and `cancel_docs_build` and `delete_docs_build` manage the list.`retry_docs_build_index` runs search indexing again on a build, the same as **Index docsite**.
