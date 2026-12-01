@@ -15,11 +15,11 @@ Turn your codebase, Slack threads, and notes into step-by-step runbooks ready fo
 
 Use Falcon to start the draft. Be specific about the service or scenario:
 
-```
+```plaintext
 Write a runbook for deploying the payments service
 ```
 
-```
+```plaintext
 Create an incident response runbook for database connection failures
 ```
 
@@ -37,11 +37,11 @@ Falconer reads the thread, extracts the resolution steps, and structures them in
 
 Use **@** to point Falconer at the exact services, scripts, or config files you want the runbook to cover:
 
-```
+```plaintext
 Write a deployment runbook for @src/services/ingest using @infra/deploy.sh
 ```
 
-```
+```plaintext
 Create a rollback runbook based on @scripts/rollback.sh and @infra/pulumi/instance
 ```
 
