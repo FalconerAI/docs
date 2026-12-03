@@ -7,22 +7,25 @@ sidebar:
 
 Get notified when pull requests impact your docs.
 
-Falconer automatically detects when a merged pull request impacts your existing documentation and proposes targeted updates -- delivered straight to document owners through Slack.
+Falconer automatically detects when a merged pull request impacts your existing documentation and proposes targeted updates, delivered straight to document authors and auto-update reviewers in Slack and your Falconer inbox.
 
-> **Note:** Automatic doc updates is available with a Pro subscription. To turn it on for a document, see [Automatically update documents](/update/auto-update-docs).
+> [!NOTE]
+>
+> Automatic doc updates is available with a Pro subscription. To turn it on for a document, see [Automatically update documents](/update/auto-update-docs).
 
-To edit docs that live in a GitHub repository and push them back, see [two-way sync](/two-way-sync/overview).
+To edit docs that live in a GitHub repository and push them back, see [two-way sync](/two-way-sync/overview). To scan your entire knowledge base for code drift, contradictions, and coverage gaps across all connected sources, see [Knowledge Health](/knowledge-health/overview).
 
 ## Prerequisites
 
 Before enabling automated documentation updates, make sure you have:
 
 - [Connected your GitHub App and Slack workspace](/set-up/connect-sources) to Falconer
-- Been assigned as an owner of the documents you want to receive updates for
+- Enabled auto-update on the document, folder, or Space (see [Automatically update documents](/update/auto-update-docs) and [Auto-update folders and Spaces](/update/auto-update-folders-and-spaces))
+- Been assigned as an author or auto-update reviewer of the documents you want to receive updates for
 
 ## How it works
 
-When a PR merges, Falconer analyzes the code changes, identifies which documents are affected, drafts proposed updates, and notifies the right people. Owners can accept, review, or reject changes without leaving Slack.
+When a PR merges, Falconer analyzes the code changes, identifies which documents are affected, and drafts updates. In **Full self-driving mode** (the default), Falconer applies the changes immediately and notifies authors and reviewers. In **Review mode**, Falconer holds the draft so authors and reviewers can accept, review, or reject changes without leaving Slack.
 
 ```mermaid
 flowchart LR
@@ -37,7 +40,7 @@ flowchart LR
 
 ## Update notifications
 
-If a PR impacts a doc you own, you'll receive a notification in Slack.
+If a PR impacts a doc you author or review in **Review mode**, you'll receive a notification in Slack (and in your Falconer inbox) with three actions:
 
 ![](/images/keep-docs-in-sync-slack.png)
 
