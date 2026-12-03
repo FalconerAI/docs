@@ -1,11 +1,11 @@
 ---
 title: Generate docs automatically
-description: "Falconer Generate creates a complete set of documentation from your codebase -- so you're not starting from a blank page."
+description: "Falconer Generate creates a complete set of documentation from your codebase, so you're not starting from a blank page."
 sidebar:
   order: 2
 ---
 
-Falconer Generate creates a complete set of docs from your codebase -- so you're not starting from a blank page.
+Falconer Generate creates a complete set of docs from your codebase, so you're not starting from a blank page.
 
 Connect a GitHub repo, choose what your docs should cover, and Falconer plans the structure and writes every page for you in the background.
 
@@ -20,21 +20,34 @@ Before you begin, have:
 
 There are two ways to kick off a docs generation:
 
-- **During onboarding** -- on the **Generate docs from your code** step, select a repository, choose what the docs should help people do, and click **Generate docs**.
-- **From the sidebar** -- right-click **Company documents** in the left sidebar (or click `...` next to it) and choose **Generate**. This opens the **Generate documentation** dialog.
+<Tabs>
+
+<Tab title="From the sidebar">
+
+Right-click **Company documents** in the left sidebar (or click `...` next to it) and choose **Generate**. This opens the **Generate documentation** dialog.
+
+</Tab>
+
+<Tab title="During onboarding">
+
+On the **Generate docs from your code** step, select a repository, choose what the docs should help people do, and click **Generate docs**.
+
+</Tab>
+
+</Tabs>
 
 ## Configure your docs
 
 In the **Generate documentation** dialog, configure what Falconer should write:
 
-- **Repository** -- choose which connected GitHub repository Falconer should read from.
-- **Space** -- if your organization uses Spaces, select the destination Space where the generated docs should live.
-- **What should these docs help people do?** -- select one or more purposes:
-  - **Understand the codebase** (selected by default) -- project purpose, architecture, and key concepts.
-  - **Onboard developers** -- local setup, tests, and first contributions.
-  - **Use APIs or SDKs** -- installation, authentication, and usage examples.
-  - **Deploy and operate** -- configuration, deployment, and troubleshooting.
-- **Add instructions** (optional) -- check **Add instructions** to specify who the docs are for or what topics to focus on (for example, *Help backend engineers debug failed ingestion jobs*).
+- **Repository:** Choose which connected GitHub repository Falconer should read from.
+- **Space:** If your organization uses Spaces, select the destination Space where the generated docs should live.
+- **What should these docs help people do?:** Select one or more purposes:
+  - **Understand the codebase** (selected by default): Project purpose, architecture, and key concepts.
+  - **Onboard developers:** Local setup, tests, and first contributions.
+  - **Use APIs or SDKs:** Installation, authentication, and usage examples.
+  - **Deploy and operate:** Configuration, deployment, and troubleshooting.
+- **Add instructions** (optional): Check **Add instructions** to specify who the docs are for or what topics to focus on (for example, *Help backend engineers debug failed ingestion jobs*).
 
 ## Generate
 
