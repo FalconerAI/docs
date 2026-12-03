@@ -1,34 +1,40 @@
 ---
 title: Connect sources
-description: Connect your tools to Falconer to enable code-aware search, AI-powered documentation.
+description: Connect your tools to Falconer to enable code-aware search and AI-powered documentation.
 sidebar:
   order: 1
 ---
 
-Connect your tools to Falconer to enable code-aware search, AI-powered documentation.
+Connect your tools to Falconer to enable code-aware search and AI-powered documentation.
 
-Connecting a source takes a few clicks. Connect GitHub and start asking questions and writing docs about your codebase in minutes.
+Connecting a source takes a few clicks. You can connect **Organization** sources shared across your workspace (such as GitHub, Slack, Linear, and Notion) and **Personal** sources tied to your own account (such as Gmail, Google Calendar, Granola, and remote MCP servers).
+
+## Prerequisites
+
+- **Organization sources:** The **Owner** role in your Falconer organization, plus any required admin or workspace permissions in the third-party provider (such as GitHub organization admin or Slack workspace admin). If you're a member without owner access, ask an organization owner to connect it.
+- **Personal sources:** Access to your own account with that provider. Any organization **Member** can connect personal sources without owner permissions.
 
 ## Connect from a conversation
 
-If you are already talking to Falcon, ask it to connect the source you need, for example, `Connect Linear`. Falcon shows a connection card in the conversation. Choose **Connect**, complete the provider’s authorization, and return to the conversation to continue your request. Some sources ask you to choose resources or enter setup details before they are ready. [Connect integrations with Falcon](/connect-integrations-with-falcon) walks through this path.
+1. Ask Falcon to connect the source you need in a conversation, for example, `Connect Linear`.
+2. Choose **Connect** on the connection card that Falcon shows in the conversation.
+3. Complete the provider’s authorization, and choose resources or enter setup details if prompted.
+4. Return to the conversation to continue your request.
 
-Personal connections belong to your account. Connecting an organization source requires permission to manage integrations in Falconer and any authorization required by the provider. If you do not have that access, ask your organization owner to connect it.
+[Connect integrations with Falcon](/connect-integrations-with-falcon) walks through this path.
 
-### Prerequisites
+## Connect from the Integrations page
 
-- For an organization source, permission to manage integrations in Falconer and authorization to connect the source, which may require provider admin access.
-- For a personal connection, access to your own account with that provider. You do not need organization integration-management permission for a personal connection.
+1. Open your profile menu in the bottom-left corner and select **Integrations** (or go to **Settings → Integrations**).
+2. Choose the **Organization** or **Personal** tab, and use **Find sources...** to filter the list if needed.
+3. Click **Connect** on the source card you want to add (Slack shows **Install**, preset **MCP clients** show **+**, and **Other MCP** shows **Add server**).
+4. Complete authorization or setup:
+   - **OAuth sources** (such as GitHub, Slack, Linear, Notion, Confluence, Jira, Asana, Gmail, and Google Calendar) redirect you to the provider's page to sign in and grant access.
+   - **Setup and token sources** (such as Zendesk, Intercom, Slab, Attio, Granola, Websites, Public GitHub repositories, Google Drive service account, Google Workspace, and PostgreSQL or MySQL databases) open a dialog in Falconer to enter a subdomain, API key, URL, or connection details.
+5. Select the specific resources to share if prompted (for example, GitHub repositories, Confluence spaces, Jira or Asana projects, Notion pages, or database tables and columns). For GitHub and Confluence, nothing syncs until you select at least one repository or space.
+6. Sources that index content begin syncing immediately, and initial indexing typically completes within minutes. On-demand integrations (such as Slack, Gmail, Google Calendar, and MCP servers) are ready to use right away without background indexing.
 
-![](/images/connect-sources-integrations.png)
-
-### Steps
-
-1. Navigate to *Integrations* from the bottom-left menu.
-2. Click **Connect** next to the source you want to add.
-3. Authorize Falconer to access your account on the third-party provider's page.
-4. Select the specific resources you want to sync (for example, individual GitHub repositories or Confluence spaces).
-5. Falconer begins syncing immediately. Initial indexing typically completes within minutes.
+![](../images/integrations.png)
 
 ## Supported sources
 
@@ -38,12 +44,15 @@ See which integrations are available for your plan on the [pricing page](https:/
 
 ## Connection states
 
-Each source card on the *Integrations* page shows a button that reflects its current state. A green dot on a source card means it's actively connected and syncing. Sources also display a "Last synced" timestamp so you can confirm data is up to date.
+Connected integrations appear under **Connected** at the top of each tab, while unconnected ones appear under **Available** (and **MCP clients** on the **Personal** tab).
+
+A **green dot** on a source icon means the connection is active. An **amber dot** (along with a warning badge or banner) means the connection needs attention or re-authorization, such as expired permissions or a revoked API token. Sources that index content in the background also display a **Last synced** timestamp.
 
 | Button | Meaning |
 | --- | --- |
-| Connect / Install | The source isn't connected yet. Click to start the authorization flow. Slack shows "Install" instead of "Connect." |
-| Configure | The source is connected and has additional settings. Click to manage which repositories, spaces, or other resources are synced (used by GitHub, Confluence, and Zendesk). |
-| Reconnect | The source is connected but uses the default action. Click to re-authorize if your token expired or permissions changed (used by Linear and Notion). |
-| Disconnect | The source is connected and can be removed. Click to revoke access and uninstall (used by Slack). |
-| Instructions | The source requires manual setup outside Falconer. Click to view step-by-step configuration instructions (used by Google Drive's targeted connection). |
+| **Connect** / **Install** / **Add server** / **+** | The source isn't connected yet. Click to start OAuth authorization or open the setup dialog. Slack shows **Install**, preset MCP clients show **+**, and **Other MCP** shows **Add server**. |
+| **Configure** | Shown on connected cards that offer multiple actions (such as GitHub, Notion, Confluence, Jira, Asana, Attio, Slack, Linear, Bitbucket, Granola, Websites, Google Drive, and MCP presets). Click to open a dropdown menu with the available actions (**Manage**, **Choose files**, **Reconnect**, **Disconnect**). On **GitHub public repository**, clicking **Configure** opens the repository dialog directly. |
+| **Manage** | Opens the source's settings or resource selection dialog (such as synced spaces, projects, websites, database tables, subdomains, API tokens, or Google Drive service account sharing). Shown directly as the card button when it is the only action (used by Zendesk, Intercom, Slab, Mattermost, and databases), or inside the **Configure** menu when combined with other actions. On the **GitHub** card, an inline **Choose repositories** or **Manage repositories** button also selects which installed repositories sync. |
+| **Choose files** | Available in the **Configure** menu on **Google Drive** cards for organization owners. Opens the file indexing settings to sync **All files** or **Files edited on or after a date**. |
+| **Reconnect** | Re-runs authorization or opens the credential dialog when a token expires, permissions change, or you want to connect an additional account. Appears inside the **Configure** menu on most OAuth sources, or directly on the card when it is the only card-level action (used by Gmail, Google Calendar, and multi-workspace Slack) or when a connection requires re-authorization (such as Slab or Granola with an expired API key). |
+| **Disconnect** | Revokes credentials and removes the connection. Appears inside the **Configure** menu on most sources, as the card button on **Google Workspace**, inside the **Manage** dialog for token-based and database sources, or next to individual accounts, workspaces, repositories, and servers on multi-account cards. |
