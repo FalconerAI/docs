@@ -34,7 +34,7 @@ HTTPS is handled for you. The certificate is issued and renewed automatically.
 ![The Custom domain section showing an active path domain with the forwarding rule and proxy snippets](/images/public-docs-custom-domain.png)
 
 1. In **Custom domain**, choose **Path on your domain**, enter the address such as `example.com/docs`, and click **Continue**.
-2. Add a forwarding rule to the site that serves `example.com`. Falconer shows the exact rule, with ready-made snippets for **Vercel**, **Next.js**, **Cloudflare**, and **Nginx**. The rule forwards `/docs` and `/docs/*` to your site's Falconer address, keeps the path, and sends the Falconer host name, the visitor's IP address in `X-Forwarded-For`, query strings, and cookies if the site has a password. Don't cache the docs path on your side.
+2. Add a forwarding rule to the site that serves `example.com`. Falconer shows the exact rule, with copy-paste snippets for **Vercel**, **Next.js**, **Cloudflare**, and **Nginx**. The rule forwards `/docs` and `/docs/*` to your site's Falconer address, keeps the path, and sends the Falconer host name, the visitor's IP address in `X-Forwarded-For`, query strings, and cookies if the site has a password. Don't cache the docs path on your side.
 3. Publish the site, then click **Check now**. Falconer requests a marker page through your domain and confirms it reaches the live build. The status changes from **Waiting for proxy** to **Address verified**.
 4. Click **Continue** to enable the domain.
 
