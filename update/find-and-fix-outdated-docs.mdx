@@ -1,11 +1,11 @@
 ---
 title: Find and fix outdated docs
-description: Ask Falcon to audit your documentation for staleness -- from inside a doc or from the homepage -- and get a prioritized list of what needs updating.
+description: Ask Falcon to audit your documentation for staleness from inside a doc, from the homepage, or with Knowledge Health.
 sidebar:
   order: 2
 ---
 
-Ask Falcon to audit your documentation for staleness -- from inside a doc or from the homepage -- and get a prioritized list of what needs updating.
+Ask Falcon to audit your documentation for staleness from inside a doc or from the homepage, or use [Knowledge Health](/knowledge-health/overview) to scan your entire knowledge base.
 
 ## From inside a doc
 
@@ -15,9 +15,9 @@ When you're working in a document and want to know if it's still accurate, ask t
 What's out of date in this doc compared to the codebase?
 ```
 
-Falcon cross-references the document against your connected sources -- GitHub, Linear, other docs -- and shows you sections that may need updating, with citations to what changed.
+Falcon cross-references the document against your connected sources (GitHub, Linear, and other docs) and shows you sections that need updating, with citations to what changed.
 
-From there, you can ask Falcon to draft the fix inline:
+From there, ask Falcon to draft the fix inline:
 
 ```plaintext
 Update the authentication section to reflect the new token refresh logic
@@ -25,25 +25,36 @@ Update the authentication section to reflect the new token refresh logic
 
 ## From the homepage
 
-To audit your entire knowledge base at once, ask on the Falconer homepage:
+To check across your knowledge base in chat, ask on the Falconer homepage:
 
 ```plaintext
 Find the docs that are outdated
 ```
 
-Falcon returns a list of documents ranked by likely staleness, with a brief explanation of why each one may need attention -- for example, referencing a file that changed recently, or conflicting with another document.
+Falcon surfaces documents that may need attention, with a brief explanation for each one, such as referencing a file that changed recently or conflicting with another document.
 
 ![](/images/find-outdated-docs-audit.png)
 
 Continue the conversation with the agent to make any updates.
 
-To get a more focused answer, ask about specific sections:
+To get a more focused answer, ask about specific sections or topics:
 
 ```plaintext
 What's outdated in the API reference?
 ```
 
+## With Knowledge Health
+
+For a full scan across all connected sources, use [Knowledge Health](/knowledge-health/overview). Knowledge Health compares your documents against your repositories, recent pull requests, and connected tools to flag **Stale doc**, **Code drift**, and **Contradiction** findings with supporting evidence.
+
+1. Select **Knowledge Health** in the sidebar and click **Run now** (or [schedule recurring scans](/knowledge-health/set-up/schedule-scans)).
+2. Open any finding to inspect the affected documents and the evidence behind it.
+3. Click **Assign to Falcon** on a finding to have Falcon draft the proposed fix, then review and click **Accept** to apply the update.
+
+See [Fix and triage findings](/knowledge-health/find-issues/fix-and-triage-findings) for the full review workflow.
+
 ## Automate finding and fixing
 
-- **[Automatic updates from PRs](/update/keep-docs-in-sync-with-prs)** -- Falcon can also notify you when a merged pull request affects your docs.
-- **[Capture new decisions](/ask/capture-decisions-in-slack)** -- Use `@Falcon remember` in Slack to save decisions before they get lost.
+- [**Schedule Knowledge Health scans**](/knowledge-health/set-up/schedule-scans): Run workspace audits weekly, biweekly, or monthly to catch stale docs and code drift automatically.
+- [**Automatically update documents**](/update/auto-update-docs): Turn on auto-update for individual docs, [folders, or Spaces](/update/auto-update-folders-and-spaces) so Falcon proposes edits whenever a merged pull request affects them.
+- [**Capture new decisions**](/ask/capture-decisions-in-slack): Use `@Falcon remember` in Slack to save decisions as they happen.
