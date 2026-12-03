@@ -9,7 +9,7 @@ Turn on auto-update for any document and Falconer will keep it current, automati
 
 ## Prerequisites
 
-- **Pro subscription:** sign up for a free trial at <https://falconer.com/pricing>
+- **Go, Pro, or Enterprise plan:** auto-update is included on all plans. See [Plans and billing](/plans-and-pricing/plans-and-billing).
 - **GitHub integration:** GitHub App installed with repositories connected to Falconer so Falconer can detect updates
 - **Slack integration (optional):** Falconer agent connected with DM permissions enabled to receive notifications in Slack. Notifications also appear in your Falconer inbox.
 - **Author or reviewer:** document authors and auto-update reviewers receive notifications (document creators are authors by default). To add or change authors, see [Share a doc](/use-cases/manage-permissions/share-a-doc).
@@ -74,6 +74,15 @@ A document can also get its mode from its folder or Space. See [Update modes and
 ## Multiple PRs, one document
 
 When multiple pull requests affect the same document before you’ve reviewed pending changes, Falconer reconciles them into a single consolidated draft. You review one set of changes instead of one per PR.
+
+## Auto-update and Knowledge Health
+
+Auto-update and [Knowledge Health](/knowledge-health/overview) solve complementary parts of keeping documentation accurate:
+
+- **Auto-update** reacts as pull requests merge in connected GitHub repositories and keeps opted-in Falconer documents aligned with code changes automatically.
+- **Knowledge Health** runs on-demand or scheduled scans across all your connected sources (including Slack, Linear, Notion, Confluence, Google Drive, and code) to surface contradictions, stale pages, coverage gaps, redundancies, and code drift across your entire knowledge base.
+
+Turn on auto-update to prevent code drift on active Falconer docs as your team ships, and use [Knowledge Health](/knowledge-health/overview) to audit your broader knowledge base and catch cross-source issues.
 
 ## Troubleshooting
 
