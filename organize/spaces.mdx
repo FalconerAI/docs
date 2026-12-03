@@ -13,8 +13,6 @@ Every organization starts with one **Company space**, which holds all published 
 
 The left nav shows one space at a time. Switching spaces swaps the whole tree, so you only see the documents that belong to the space you're in.
 
-![Space switcher open, listing Company space and Engineering above New space](/images/spaces-switcher.png)
-
 ## Prerequisites
 
 Only organization owners can create, convert, and archive spaces. Members can work inside any space they have access to.
@@ -23,7 +21,9 @@ Only organization owners can create, convert, and archive spaces. Members can wo
 
 Use the space switcher at the top of the left nav. Pick a space to scope the tree to it, or pick **Company space** to go back to the default.
 
-Switching takes you to your home page, since whatever document you had open belongs to the space you just left.
+Switching leaves the document you had open: picking a space opens that space's page, and picking **Company space** takes you to your home page.
+
+![](../images/space-picker.png)
 
 ## Create a space
 
@@ -38,7 +38,9 @@ Switching takes you to your home page, since whatever document you had open belo
    | **Everyone in the organization** | All org members can view and edit |
    | **Invited members** | Only people you add; the space is hidden from everyone else |
 
-4. Click **Create space**.
+4. Optionally turn on **Sync with GitHub** to keep the space in two-way sync with a repository, or **Set up public docsite** to publish a read-only documentation site.
+
+5. Click **Create space**.
 
 Falconer switches you into the new space and opens its page, where you can add members and start filing documents.
 
@@ -46,11 +48,11 @@ Falconer switches you into the new space and opens its page, where you can add m
 
 ## Manage a space
 
-You can manage a space from the settings icon next to the space switcher.
+Open a space's page from the **Go to space** button next to the space switcher.
 
-![Space settings icon beside the space switcher](/images/spaces-settings.png)
+![](../images/space-switcher.png)
 
-From there you can rename it, change who can access it, and add or remove members -- the same access controls as any folder, applied to everything inside the space.
+From the space page, you can rename the space, or click **Share** to change who can access it and add or remove members. These are the same access controls as any folder, applied to everything inside the space. Organization owners can also rename any space, including **Company space**, by clicking the pencil icon next to its name in the space switcher.
 
 ## Convert a folder into a space
 
@@ -60,7 +62,7 @@ An existing company folder can be promoted to a space.
 
 2. From the folder menu, choose **Convert to space**.
 
-   ![Folder menu with Convert to space selected](/images/spaces-convert.png)
+   ![](../images/convert-to-space.png)
 
 3. Confirm.
 
@@ -68,14 +70,16 @@ Converting can’t be undone. A space can be archived, but it can’t turn back 
 
 ## Move documents between spaces
 
-Move a document with *Move* or *Publish*, then pick a destination space in the move dialog.
+Move a document or folder with *Move* or *Publish*, then pick a destination space in the move dialog.
 
-![Move document dialog with the space picker open on Company space and Engineering](/images/spaces-move.png)
+![](../images/move-document.png)
 
-Falconer asks you to confirm when a move widens org-wide visibility -- publishing private content into a space, or moving from a restricted space into one that's open to the whole organization.
+Falconer asks you to confirm when a move widens org-wide visibility, such as publishing private content into a space or moving content from a restricted space into one that's open to the whole organization.
 
 ## Archive a space
 
-From the space page, choose **Archive space**.
+From the space page menu, choose **Archive space**.
 
-The documents inside are archived along with it and drop out of search. Archiving a space can’t be undone: the space can’t be restored, so make sure you no longer need it.
+Archiving a space disconnects any GitHub repository sync and archives the documents held only by that space. Those documents drop out of search, though you can still find them under **Archived**. Archiving a space can’t be undone: the space itself can’t be restored, so make sure you no longer need it.
+
+If the space has a public docs site, unpublish the site, remove its custom domain, and turn off any paid add-ons before archiving the space.
