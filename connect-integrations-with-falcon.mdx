@@ -1,16 +1,19 @@
 # Connect integrations with Falcon
 
-Connect the tools Falcon needs while you are talking to it. Organization integrations share a source with your workspace. Personal connections, such as Gmail or Google Calendar, belong to your account.
+Connect the tools Falcon needs while you are talking to it. **Organization** integrations share a source across your workspace (such as GitHub, Slack, Linear, and Notion). **Personal** connections belong to your account, including personal apps (such as Gmail, Google Calendar, Granola, and remote MCP servers) and your own sign-ins for Slack, GitHub, Linear, and Graphite.
 
 ## Connect from a conversation
 
 ![Falcon's Slack connection card in a conversation](images/connect-cropped.jpg)
 
-1. In Falconer chat, tell Falcon which source you want to connect. For example: “Connect my Google Calendar” or “Connect Linear.”
-2. Use the connection card Falcon shows in the conversation. If the source needs setup details first, complete its form in Falconer; otherwise, sign in and authorize access with the provider.
-3. Complete any remaining source-specific setup, such as choosing pages or spaces. Falconer returns you to the conversation when setup is finished, and the card shows the current connection status.
-4. Ask Falcon to use the newly connected source. For example: “What meetings do I have tomorrow?”
+1. In Falconer chat or Slack, ask Falcon to connect a source (for example, “Connect my Google Calendar” or “Connect Linear”), or ask a question that requires an unconnected tool or personal sign-in.
+2. Click **Connect** (or **Reconnect**) on the connection card Falcon shows in the conversation:
+   - **OAuth sources** redirect you to the provider to sign in and grant access.
+   - **Setup sources** open a form in Falconer to enter details such as a subdomain, URL, or API key.
+   - **Inline token sources** (such as Graphite) let you paste your token directly into the card.
+3. Complete any remaining resource selection, such as choosing GitHub repositories, Confluence spaces, Jira or Asana projects, or Notion pages.
+4. Return to the conversation. In web chat, the card updates to **Connected** and Falcon automatically continues your request. On-demand sources (such as Gmail, Google Calendar, personal sign-ins, and MCP servers) work right away, while indexed sources take a few minutes to finish their initial sync.
 
-To browse sources yourself, open [Integrations](/integrations), choose the source, and follow its connection steps. Organization sources require permission to manage integrations; if you do not have it, ask a workspace admin to connect them. You can connect your own personal sources without that permission.
+To browse and manage sources yourself, open [Integrations](/integrations) (see [Connect sources](/set-up/connect-sources)). Organization sources require the **Owner** role to connect; if you do not have it, the card prompts you to ask a workspace admin. Any member can connect personal sources.
 
-**Note:** Connecting from Falconer web chat returns you to that conversation. A connection started from a link in another app may leave you on the Integrations page instead. Some sources need more configuration before they are ready to use.
+**Note:** Connecting from Falconer web chat returns you directly to that conversation. If you start a connection from Slack or another external app, Falconer opens a confirmation page in your browser so you can close the tab and reply in your thread once connected.
