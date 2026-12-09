@@ -1,0 +1,72 @@
+---
+title: Bring your own model provider key
+description: Run Falconer's AI models on your own Anthropic, OpenAI, or Fireworks account.
+sidebar:
+  order: 6
+---
+
+Bring your own key (BYOK) lets your organization run Falconer's AI models on your own model provider account.
+When a model request uses your key, your provider bills you for that usage instead of Falconer charging credits for it.
+
+BYOK is self-serve and available on every plan.
+
+## Before you start
+
+You need to be an organization owner. Only owners see the **API keys** card and can add or delete keys.
+
+Create a key in your provider's console. Falconer accepts keys from these providers:
+
+| Provider | Where to create a key | Key format |
+| --- | --- | --- |
+| Anthropic | [Anthropic Console](https://console.anthropic.com/settings/keys) | `sk-...` |
+| OpenAI | [OpenAI Platform](https://platform.openai.com/api-keys) | `sk-...` |
+| Fireworks | [Fireworks settings](https://app.fireworks.ai/settings/users/api-keys) | `fw_...` |
+
+An organization can hold one key per provider.
+
+## Add a key
+
+1. Open **Settings → Organization settings → Organization details**.
+2. In **API keys**, click **Add API key**.
+
+   ![The API keys card in Organization details, with the Add API key button](../images/byok-org-settings-2x.png)
+
+3. Choose a **Provider**, then paste your key into **API key**.
+
+   ![The Add API key dialog with Anthropic selected and a key entered](../images/byok-add-api-key-dialog-2x.png)
+
+4. Click **Add key**.
+
+Falconer checks the key with the provider before saving it.
+Once saved, the card lists the provider, a masked key, an **Active** status, and the date the key was added.
+
+![The API keys card with an active Anthropic key](../images/byok-api-keys-active-2x.png)
+
+Keys are encrypted before they are stored. You can't view a key again after saving it, so keep a copy in your own secrets manager.
+
+## What changes after you add a key
+
+- **Models:** the model picker only offers models from providers your organization has a key for. For example, with only an Anthropic key, OpenAI models are no longer offered. Add a key for each provider whose models your team uses.
+- **Billing:** your provider bills model usage on your key. Other platform operations, such as embeddings, still use Falconer credits. See [How credits work](/plans-and-pricing/how-credits-work).
+- **Knowledge Health:** before a scan, **Run now** shows **Model usage is billed to your API key**, and the estimate covers only Falconer credits. See [Knowledge Health credits](/knowledge-health/manage/credits).
+- **Spending limits:** requests on your key are exempt from the monthly spending limit check. See [Track usage and set spending limits](/plans-and-pricing/usage-and-spending-limits).
+
+## Replace or remove a key
+
+To rotate a key, delete the old key and add the new one.
+
+1. In **API keys**, click the delete icon on the key's row.
+2. In **Delete API key**, click **Delete**. This can't be undone.
+3. [Add the new key](#add-a-key).
+
+While a provider has no key, its models aren't offered to your organization.
+If you delete your organization's only key, Falconer goes back to its own model accounts and charges credits for model usage.
+
+## Troubleshooting
+
+| Problem | What to do |
+| --- | --- |
+| **`<Provider> didn't accept this key`** | Check that the key is active and copied in full, or create a new one. |
+| **You don't see the API keys card** | Ask an organization owner to add the key. |
+| **Add API key is unavailable** | Each provider already has a key. Delete a key to replace it. |
+| **A model is missing from the picker** | Add a key for that model's provider. |
