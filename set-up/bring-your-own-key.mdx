@@ -5,8 +5,9 @@ sidebar:
   order: 6
 ---
 
-Bring your own key (BYOK) lets your organization run Falconer's AI models on your own model provider account.
-When a model request uses your key, your provider bills you for that usage instead of Falconer charging credits for it.
+Bring your own key (BYOK) lets your organization run Falconer's with your own model provider account. This adds another layer of security and billing centralization with existing vendors.
+
+When a model request uses your key, it uses the model provider's billing instead of Falconer's.
 
 BYOK is self-serve and available on every plan.
 
@@ -27,9 +28,10 @@ An organization can hold one key per provider.
 ## Add a key
 
 1. Open **Settings → Organization settings → Organization details**.
+
 2. In **API keys**, click **Add API key**.
 
-   ![The API keys card in Organization details, with the Add API key button](../images/byok-org-settings-2x.png)
+   ![The API keys card in Organization details, with the Add API key button](../images/byok-org-settings-2x-2.png)
 
 3. Choose a **Provider**, then paste your key into **API key**.
 
@@ -42,7 +44,7 @@ Once saved, the card lists the provider, a masked key, an **Active** status, and
 
 ![The API keys card with an active Anthropic key](../images/byok-api-keys-active-2x.png)
 
-Your API keys are encrypted by Falconer. You can't view a key again on the UI after saving it, so keep a copy in your own secrets manager.
+Your API keys are encrypted by Falconer. You can't view a key again in the UI after saving it, so keep a copy in your own secrets manager.
 
 ## What changes after you add a key
 
@@ -66,7 +68,7 @@ If you delete your organization's only key, Falconer goes back to its own model 
 
 | Problem | What to do |
 | --- | --- |
-| **`<Provider> didn't accept this key`** | Check that the key is active and copied in full, or create a new one. |
+| **Key not accepted** | Check that the key is active and copied in full, or create a new one. |
 | **You don't see the API keys card** | Ask an organization owner to add the key. |
 | **Add API key is unavailable** | Each provider already has a key. Delete a key to replace it. |
 | **A model is missing from the picker** | Add a key for that model's provider. |
