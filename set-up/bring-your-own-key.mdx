@@ -1,11 +1,11 @@
 ---
 title: Bring your own model provider key
-description: Run Falconer's AI models on your own Anthropic, OpenAI, or Fireworks account.
+description: Run Falconer's AI models on your own Anthropic, OpenAI, Fireworks, or Vertex AI account.
 sidebar:
   order: 6
 ---
 
-Bring your own key (BYOK) lets your organization run Falconer's with your own model provider account. This adds another layer of security and billing centralization with existing vendors.
+Bring your own key (BYOK) lets your organization run Falconer’s AI models with your own model provider account. This adds another layer of security and billing centralization with existing vendors.
 
 When a model request uses your key, it uses the model provider's billing instead of Falconer's.
 
@@ -22,8 +22,11 @@ Create a key in your provider's console. Falconer accepts keys from these provid
 | Anthropic | [Anthropic Console](https://console.anthropic.com/settings/keys) | `sk-...` |
 | OpenAI | [OpenAI Platform](https://platform.openai.com/api-keys) | `sk-...` |
 | Fireworks | [Fireworks settings](https://app.fireworks.ai/settings/users/api-keys) | `fw_...` |
+| Vertex AI (Claude models only) | [Google Cloud service accounts](https://console.cloud.google.com/iam-admin/serviceaccounts) | Service account key (JSON) |
 
-An organization can hold one key per provider.
+An organization can hold one key per provider, and either an Anthropic or a Vertex AI key, not both.
+
+For Vertex AI, enable the Claude models you want in [Model Garden](https://cloud.google.com/model-garden), and give the service account the `roles/aiplatform.user` role.
 
 ## Add a key
 
