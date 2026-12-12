@@ -82,8 +82,8 @@ A few details:
 
 | Item | Options |
 | --- | --- |
-| The site header | **New Markdown file**, **New folder**, **Upload file** |
-| A folder | **New Markdown file**, **New folder**, **Upload file**, **Rename**, **Delete** |
+| The site header | **New Markdown file**, **New file**, **New folder**, **Upload file** |
+| A folder | **New Markdown file**, **New file**, **New folder**, **Upload file**, **Rename**, **Delete** |
 | A Markdown page | **Rename**, **Delete** |
 | Any other file | **Replace file**, **Download**, **Rename**, **Delete** |
 | `falconer.json` | No menu. It's generated from your site settings; opening it takes you to **Site configuration**. |
@@ -95,7 +95,7 @@ Deleting asks you to confirm. In a GitHub-synced space the file is removed from 
 - **Filters:** the chips at the top switch between **All files**, **Docs and assets**, and **Docs only**.
 - **Names:** a name typed with spaces becomes kebab-case, and `.mdx` is added unless you typed `.md` or `.mdx`. A page file has to keep a Markdown extension.
 - **Drag and drop:** drag a file into a folder, or onto the site header to move it to the root. Files are listed in path order, so there's no manual reordering here; order pages in Docs. Files dropped from your computer are uploaded.
-- **Editing:** Markdown opens in the editor. Code, CSS, JSON, YAML, and other text files up to 5 MB are edited in-app. Everything else is stored as is, with images shown as pictures.
+- **Editing:** Markdown opens in the editor. Code, CSS, JSON, YAML, and other text files up to 5 MB are edited in-app or through Falcon. Everything else is stored as is, with images shown as pictures. See [Style a docs site with custom CSS](/public-docs/style-a-docs-site-with-custom-css).
 - **Uploads** are limited to 100 MB per file. Uploading a name that already exists adds a suffix.
 - **Images** referenced from pages keep working when you move them; Falconer rewrites the references.
-- An imported `docs.json` or `mint.json` is read-only: it seeds the site once and is never written back.
+- An imported `docs.json` or `mint.json` is read-only: it seeds the site once and is never written back.  
