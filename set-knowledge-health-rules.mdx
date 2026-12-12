@@ -1,0 +1,42 @@
+---
+title: Set Knowledge Health rules
+description: Tell Knowledge Health what counts as a problem, which source wins a contradiction, and how severe a finding is.
+sidebar:
+  order: 3
+---
+
+Tell Knowledge Health what counts as a problem, which source wins a contradiction, and how severe a finding is.
+
+![The Knowledge Health settings dialog on the Rules tab, showing the rule composer, an active rule, and a paused rule](images/kh-rules-dialog-2x-2.png)
+
+## Add a rule
+
+1. On the **Knowledge Health** page, click **Settings** and select the **Rules** tab.
+2. Enter a rule in the **New rule** field. Each rule must be between 10 and 2,000 characters. Press **Enter** to add a new line.
+3. Click **Add**. The rule appears under **Your rules**.
+4. Click **Save**.
+
+Organization owners can add up to 20 rules. To edit, pause, or delete rules, see [Manage Knowledge Health rules](/knowledge-health/manage/manage-knowledge-health-rules).
+
+## What rules can change
+
+Knowledge Health rules adjust the default audit criteria during both discovery and curation.
+
+| What a rule can do | Example rule | What happens on the next scan |
+| --- | --- | --- |
+| **Pick the source of truth in a contradiction** | `The Product Space is the source of truth for plan limits. When another page disagrees, flag the other page.` | Flags the other page when two pages disagree on plan limits. |
+| **Change finding severity** | `Contradictions about pricing are always critical.` | Files or updates matching findings as **Critical**. |
+| **Exclude expected states from findings** | `Postmortems are historical records. Never flag them as stale.` | Skips staleness on postmortems and marks matching open findings as **Ignored**. |
+| **Flag retired terms or flows** | `Our onboarding pages must match the setup flow the product has today. The old three-step wizard is gone, so any page that describes it as current is outdated.` | Files pages describing the retired flow as **Stale doc** findings. |
+| **Enforce style or custom instructions** | `Every page in the API Space opens with an Owner line; flag a page without one.` | Flags pages in the API Space that are missing an Owner line. |
+
+## Rules and custom instructions
+
+Knowledge Health rules and [custom instructions](/set-up/set-custom-instructions) do different jobs:
+
+| Setting | Where to set it | What it controls |
+| --- | --- | --- |
+| **Knowledge Health rules** | **Knowledge Health → Settings → Rules** | What Knowledge Health flags as a problem, which source wins a contradiction, and how severe a finding is. |
+| **Custom instructions** | **Settings → Organization settings → Agent settings**, or **Details → Agent** on a Space, folder, or document | How the Falconer agent writes and edits docs, including when Falcon drafts a fix for a Knowledge Health finding. |
+
+To review all custom instructions across your organization, click **View all** at the bottom of the **Rules** tab.
