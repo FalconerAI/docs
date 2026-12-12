@@ -1,0 +1,81 @@
+---
+title: Export findings to coding agents and Linear
+description: Copy Knowledge Health findings as Markdown or pull and triage them from Claude Code, Cursor, Codex, and Linear through MCP.
+sidebar:
+  order: 6
+---
+
+Export Knowledge Health findings as structured Markdown to paste into a coding agent or Linear issue, or pull and triage findings directly from Claude Code, Cursor, or Codex through the Falconer MCP server.
+
+![The Knowledge Health findings list with the Copy as Markdown button in the top bar](images/kh-copy-markdown-2x.png)
+
+Each exported finding includes its title, severity, category, links to the cited documents and the finding in Falconer, description, impact, suggested fix, and quoted evidence:
+
+```markdown
+## API rate limits guide disagrees with rateLimiter.ts on burst capacity
+
+- Severity: Critical
+- Category: Contradiction
+- Documents: [API rate limits](https://falconer.com/editor/a1b2c3d4__api-rate-limits)
+- Finding: https://falconer.com/knowledge-health?category=contradiction&finding=khf_example
+
+The API rate limits guide states that burst requests are capped at 60 requests per minute, while common/src/middleware/rateLimiter.ts sets MAX_BURST_REQUESTS to 120.
+
+### Why it matters
+
+Developers sizing client retry queues from the guide configure half the actual burst allowance.
+
+### Suggested fix
+
+Update the burst capacity in the API rate limits guide to 120 requests per minute to match `rateLimiter.ts`.
+
+### Evidence
+
+> Burst requests are capped at 60 requests per minute per API key.
+>
+> - [API rate limits](https://falconer.com/editor/a1b2c3d4__api-rate-limits)
+
+> export const MAX_BURST_REQUESTS = 120;
+>
+> - [acme/api/common/src/middleware/rateLimiter.ts:14](https://github.com/acme/api/blob/main/common/src/middleware/rateLimiter.ts#L14)
+```
+
+## Copy findings as Markdown
+
+1. Open **Knowledge Health** (or the **Knowledge health** tab on a public docs site).
+2. Filter the list by category, severity, source, tag, owner, or search term. **Copy as Markdown** exports every finding that matches your current filters.
+3. Click **Copy as Markdown** next to **Select all** (or at the top of the public docs **Knowledge health** tab).
+4. Paste the Markdown into your coding agent, a Linear issue description, or a pull request.
+
+## Work with findings from a coding agent over MCP
+
+With the [Falconer MCP server](/mcp-and-cli/quickstart) connected to Claude Code, Cursor, or Codex, your coding agent can pull open findings, fix the cited docs or code, file Linear issues, and mark findings resolved without leaving the terminal or editor.
+
+Run these prompts in your MCP client:
+
+**Fix open findings in your docs or codebase**
+
+```text
+List our critical open contradiction and code drift findings in Falconer Knowledge Health, inspect each finding's evidence, update the outdated docs or code, and mark the fixed findings resolved.
+```
+
+**Create Linear issues from open findings**
+
+```text
+List our open critical and moderate Knowledge Health findings in Falconer and create a Linear issue for each one with the finding title, cited document links, evidence quotes, and suggested fix.
+```
+
+To create Linear issues from Falconer MCP, connect Linear in **Integrations**. See [Linear](/integrations/linear) and [Create Linear issues from Falconer](/use-cases/automate-workflows/create-linear-issues-from-falconer).
+
+## Knowledge Health MCP tools
+
+Your MCP client uses four tools to read and update findings:
+
+| Tool | What it does |
+| --- | --- |
+| `knowledge_health_get_summary` | Returns the Knowledge Health score, open finding counts by category and severity, the change since the last run, and the top open findings. |
+| `knowledge_health_list_findings` | Lists open findings for one category (`contradiction`, `gap`, `redundancy`, `staleness`, or `drift`), optionally filtered by `severity` (`critical`, `moderate`, or `minor`). Pass `titlesOnly: true` to scan titles and `findingKey` values quickly. |
+| `knowledge_health_get_finding` | Returns one finding by its `findingKey` with full claims, evidence quotes, cited documents, code references, pull requests, and owners. |
+| `knowledge_health_update_finding` | Updates a finding by its `findingKey`: set `status` to `resolved` or `ignored`, assign an owner with `ownerEmail`, or pass `ownerEmail: null` to clear the owner. |
+
+For CLI commands and Slack queries, see [Work from Slack and MCP](/knowledge-health/find-issues/work-from-slack-and-mcp) and the [MCP tools reference](/mcp-and-cli/tools-reference#knowledge-health).
