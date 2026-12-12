@@ -1,0 +1,94 @@
+---
+title: Style a docs site with custom CSS
+description: "Add custom stylesheets in Files view, edit CSS in the browser or with Falcon, and override theme variables, fonts, and layout tokens."
+sidebar:
+  order: 9
+---
+
+Every `.css` file in your Space’s **Files** view is automatically loaded on your published docs site and in live previews. You can write and edit `.css` files directly in the browser or ask Falcon to update them for you.
+
+![The Files view editor showing styles/custom.css open with Compare with repo and Save in the header, and Falcon proposing a before-and-after diff in the Edit this file? card](images/custom-css-files-editor-2x.png)
+
+## Add or edit a stylesheet in Files view
+
+1. Open your docs Space and switch the left navigation toggle from **Docs** to **Files**.
+2. Hover the site header or a folder (such as `styles`) and click **New file** (the code file icon), or open the **…** menu and select **New file**.
+3. Type a filename ending in `.css`, such as `style.css` or `styles/custom.css`, and press **Enter**. You can also click **Upload file** or drag a `.css` file from your computer into the tree.
+4. Edit the stylesheet in the in-app code editor, then click **Save** (or press `Cmd+S` on macOS / `Ctrl+S` on Windows and Linux).
+
+Saved changes appear immediately in [live previews](/public-docs/build-and-publish) and take effect on the live site the next time you publish a build.
+
+In a Space synced with GitHub, saving queues the file change for your next push. Click **Compare with repo** in the file header to inspect a unified diff against the last synced commit.
+
+## Edit CSS with Falcon
+
+When you open a `.css` file in **Files** view, the Falcon panel on the right reads the open file automatically. Ask Falcon to add rules, update variables, or refactor selectors, and it proposes an exact diff in an **Edit this file?** card.
+
+Copy and run any of these prompts while viewing a `.css` file:
+
+```text
+Set --docsite-content-width to 52rem and --docsite-radius to 0.625rem in :root.
+```
+
+```text
+Add a dark mode override under :root[data-theme='dark'] that sets --docsite-color-bg to #0b0f12 and --docsite-color-surface to #13191d.
+```
+
+```text
+Add an @font-face rule for /fonts/InterVariable.woff2 and set --docsite-font to use it.
+```
+
+Click **Save** on the **Edit this file?** card to apply the change (or turn on [auto-accept](/set-up/manage-settings-through-the-agent) to apply file edits without a confirmation step).
+
+## How stylesheets and assets load
+
+- **Automatic discovery:** You do not need to register stylesheets in `falconer.json`. Every `.css` file up to 5 MB outside hidden dot-folders (such as `.github/`) and `node_modules/` is included on every page.
+- **Load order:** Stylesheets load after Falconer’s built-in site styles in alphabetical path order (`a.css` before `b.css`, and `base/tokens.css` before `theme/overrides.css`). Only `.css` files are linked on the published site; `.scss` and `.less` files are not compiled.
+- **Cache busting:** Each stylesheet link includes a content-hash version query parameter, so visitors and CDNs receive updated styles immediately after you publish a build.
+- **Fonts and images (`url()`):** Upload custom font files (`.woff2`, `.woff`, `.ttf`, `.otf`) or images to **Files** and reference them from your CSS with root-relative (`url('/fonts/InterVariable.woff2')`) or relative (`url('../fonts/InterVariable.woff2')`) paths. Falconer automatically bundles every file referenced through `url()` into the published build and rebases root-relative `url('/...')` and `@import '/...'` paths when your site is served under a subpath (such as `example.com/docs`).
+
+## Override theme variables and dark mode
+
+Falconer’s docs theme computes surfaces, borders, dividers, and hover states from a small set of CSS custom properties on `:root` (light mode) and `:root[data-theme='dark']` (dark mode). You can set primary brand colors in [Site configuration](/public-docs/customize-your-site), or override any of these variables in your `.css` file to restyle the site while keeping light and dark modes consistent:
+
+```css
+@font-face {
+  font-family: 'Inter Variable';
+  src: url('/fonts/InterVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --docsite-font: 'Inter Variable', sans-serif;
+  --docsite-font-mono: 'JetBrains Mono', monospace;
+  --docsite-color-primary: #006d8a;
+  --docsite-color-primary-dark: #4bc3e2;
+  --docsite-radius: 0.625rem;
+  --docsite-sidebar-width: 18rem;
+  --docsite-content-width: 50rem;
+}
+
+:root[data-theme='dark'] {
+  --docsite-color-bg: #0e1214;
+  --docsite-color-surface: #191e21;
+  --docsite-color-sidebar-base: #14181a;
+}
+```
+
+| Variable | Default (light / dark) | What it controls |
+| --- | --- | --- |
+| `--docsite-color-primary` | `#006d8a` / `var(--docsite-color-primary-dark)` | Active links, accents, and brand tint mixed into borders and hover states |
+| `--docsite-color-primary-dark` | `#4bc3e2` | Accent color in dark mode and subtle sidebar wash |
+| `--docsite-color-on-primary` | `#ffffff` / `#06222b` | Inverted text color on primary-colored fills |
+| `--docsite-color-bg` | `#ffffff` / `#0e1214` | Main page background |
+| `--docsite-color-surface` | `#ffffff` / `#191e21` | Cards, callouts, and elevated controls |
+| `--docsite-color-sidebar-base` | `#fbfcfd` / `#14181a` | Left navigation background before brand tinting |
+| `--docsite-color-foreground` | `#1c2224` / `#e7ebed` | Primary body and heading text |
+| `--docsite-color-divider-base` | `#f6f7f8` / `#1b2124` | Hairline dividers between navigation, sidebar, and content |
+| `--docsite-color-border-base` | `#dee4e7` / `#2d3538` | Outlines on cards, tables, code blocks, and inputs |
+| `--docsite-font` | System sans-serif | Body and heading font family |
+| `--docsite-font-mono` | System monospace | Inline code and code block font family |
+| `--docsite-radius` | `0.5rem` | Base border radius for controls and code blocks (the content pane uses `1.5x` this value) |
+| `--docsite-sidebar-width` | `17.5rem` | Width of the left navigation sidebar |
+| `--docsite-content-width` | `45rem` | Maximum width of the central prose column |
