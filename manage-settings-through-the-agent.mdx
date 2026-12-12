@@ -1,0 +1,112 @@
+---
+title: Manage settings through the agent
+description: Ask Falcon in chat, Slack, or MCP to read and update your personal preferences, document sharing, auto-update, custom instructions, billing, and Knowledge Health settings.
+sidebar:
+  order: 7
+---
+
+Ask Falcon in web chat, Slack, or an [MCP client](/mcp-and-cli/quickstart) to inspect or change your settings instead of navigating through settings pages. Falcon reads the current configuration first, checks your permissions, and either applies the change immediately or shows an approval card with a before-and-after diff.
+
+![Falcon in web chat showing the Approve this settings change confirmation card with before-and-after diffs for Knowledge Health schedule and excluded Spaces](images/agent-settings-confirmation-2x.png)
+
+## Change settings in chat or Slack
+
+1. Open [Falconer chat](https://falconer.com/home), the editor chat sidebar, or a Slack thread with `@Falcon`.
+2. State what you want to read or change in plain language. You can combine related changes in one request.
+3. If the change affects sharing, reviewers, skills, auto-update, dev environments, organization rules, or Knowledge Health, review the **Approve this settings change?** card and click **Approve** (or **Cancel**).
+4. If the change starts a plan upgrade, credit purchase, or card setup, open the Stripe link Falcon returns to complete checkout in your browser.
+
+Copy and run any of these prompts in Falconer chat or Slack:
+
+**Personal preferences and conversation options**
+
+```text
+Switch my default model to Claude Opus 4.5, set my theme to dark, and turn off email notifications for document comments.
+```
+
+**Document sharing, status, and auto-update**
+
+```text
+Mark this document as approved, turn on auto-update in Review mode, and give the Engineering group edit access.
+```
+
+**Folder and Space rules**
+
+```text
+On the Falconer Docs Space, turn on auto-update in Review mode and set custom instructions to "Use sentence case headings and active voice."
+```
+
+**Knowledge Health schedule and exclusions**
+
+```text
+Run Knowledge Health every Monday in America/Los_Angeles and exclude the Archive Space from scans.
+```
+
+## How confirmation and auto-accept work
+
+Falcon groups settings into three confirmation tiers so you never widen access, alter billing, or rewrite organization defaults by accident:
+
+| Tier | What happens | Which settings use it |
+| --- | --- | --- |
+| **Immediate** | Falcon applies the change right away and reports the previous and new values. | Personal display name, default model, thinking effort, theme, timezone, editor toggles, notification preferences, conversation model and environment, document status, labels, appearance, document and folder [custom instructions](/set-up/set-custom-instructions), skill description, library file name, and organization name and description. |
+| **Sensitive (follows auto-accept)** | Shows **Approve this settings change?** with a before-and-after diff unless you turned on **auto-accept** (`autoAcceptEdits`) for the conversation or your account. | Document and library file sharing (`sharing.inherit`, `sharing.orgWideLevel`, `sharing.people`, `sharing.groups`), document reviewers, document-level `autoUpdate` and `autoUpdate.mode`, converting a document to a skill (`type`), skill `activation` and `contextKeys`, dev environment build commands and variables, and Knowledge Health schedule and excluded sources. |
+| **Always confirm** | Always requires explicit approval, even when auto-accept is on. | Turning `autoAcceptEdits` on (conversation or user scope), sharing a document or file publicly on the web (`sharing.publicLevel`), making an automatic skill visible to the whole organization (organization owners only), changing organization-level `customInstructions`, and changing [auto-update](/update/auto-update-folders-and-spaces) on a folder, a Space, the Company space (`autoUpdate.defaultSpace`), or new documents org-wide (`autoUpdate.newDocs`). |
+
+> [!NOTE]
+>
+> Replying “yes” in chat does not approve a pending settings card. Click **Approve** on the card in web chat or Slack so Falconer can verify your identity and apply the exact change set shown in the preview.
+
+## What Falcon can and cannot change
+
+Falcon can only read and write keys registered in its settings scopes, using your Falconer role and permissions. If you ask for a setting outside those scopes, Falcon tells you it cannot change that setting and points you to the page in the app where you can update it.
+
+### Personal and conversation settings
+
+| Scope | What Falcon can change | What Falcon cannot change |
+| --- | --- | --- |
+| **Conversation** (`conversation`, web and Slack chat only) | `model` (takes effect on your next message), `thinkingMode`, `autoAcceptEdits` (always confirms when turning on), and `environmentId` (dev environment ID or slug for coding tasks). Resetting a key falls back to your user setting. | Past messages, conversation participants, or settings in another user’s conversation. |
+| **Personal preferences** (`user`) | `name` (display name), `model` (default model for this organization), `thinkingMode`, `autoAcceptEdits` (always confirms when turning on), `theme` (`light`, `dark`, `system`), `timezone` (IANA timezone), `editor.autoCapitalize`, `editor.colorblindMode`, `meetingNotes.shareWithAttendees`, and `notifications.<type>.<channel>` (`inbox`, `email`, `slack`). | Login email address, password, personal OAuth tokens (use [Connect integrations with Falcon](/connect-integrations-with-falcon) for **Connect** cards), or [Agent Personalization](/ask/personalize-the-agent) profile attributes (**Settings → Personal settings → Personalizations**). |
+
+### Documents, skills, folders, Spaces, and files
+
+| Scope | What Falcon can change | What Falcon cannot change |
+| --- | --- | --- |
+| **Document and skill** (`document`, by document UUID) | `status` (`draft`, `in_review`, `approved`, `authoritative`, `outdated`), `labels`, `reviewers` (`add` or `remove` by email or user ID), `appearance.fullWidth`, `appearance.backgroundColor` (`#RRGGBB`), `customInstructions` (up to 2,000 characters on docs in company navigation), `autoUpdate` and `autoUpdate.mode` (`auto_apply` or `draft_approval`), `sharing.inherit`, `sharing.orgWideLevel` (`none`, `view`, `comment`, `edit`), `sharing.publicLevel` (`none`, `view`), `sharing.people`, `sharing.groups`, and `type` (`document` or `skill`). On a skill, Falcon can also set `activation` (`manual`, `automatic`, `in_context`; making a skill both `automatic` and shared org-wide requires an organization owner), `contextKeys` (`slack_channel:<teamId>:<channelId>` or `public_docs:<folderId>`), and `description`. | Document owners (managed in the **Share** dialog), shared-link passwords, the `type` of templates, or auto-update reviewers (use **Details → Auto-update** or the `update_auto_update_approvers` MCP tool). |
+| **Folder and Space** (`folder` by folder ID, `space` by Space ID) | `customInstructions` (up to 2,000 characters; requires folder edit access, or organization owner with edit access for a Space), `autoUpdate` (`true`, `false`, or `reset`), and `autoUpdateMode` (`auto_apply` or `draft_approval`). Folder and Space auto-update changes always show a preview of affected documents and reviewers before applying. | Folder or Space sharing permissions (see [Manage folder access](/use-cases/manage-permissions/manage-folder-access)), [public docs site](/public-docs/overview) domains, branding, passwords, or redirects, and [two-way GitHub sync](/two-way-sync/overview) repository or branch settings. |
+| **Library file** (`file`, by file object ID, web and Slack chat only) | `name` (renames the file and preserves its extension), `sharing.inherit`, `sharing.orgWideLevel`, `sharing.publicLevel`, `sharing.people`, and `sharing.groups`. | File owners (managed in the **Share** dialog). |
+
+### Organization, billing, Knowledge Health, and dev environments
+
+| Scope | Who can edit | What Falcon can change | What Falcon cannot change (or read-only) |
+| --- | --- | --- | --- |
+| **Organization** (`org`) | Organization owners | `name` (workspace display name), `description` (up to 500 characters), `customInstructions` (organization-wide rules for all agent searches, answers, and writes), `autoUpdate.newDocs`, `autoUpdate.newDocsMode`, `autoUpdate.defaultSpace` (Company space auto-update), and `autoUpdate.defaultSpaceMode`. | **Read-only:** `agentDefaultModelId`, `notifications.cadence`, `notifications.digestDayOfWeek`, `notifications.digestHour`, and `notifications.digestTimezone`. **UI only:** [email domain allowlist](/set-up/allowlist-a-domain), member invites and workspace roles, SSO and SCIM, [organization bots](/mcp-and-cli/organization-bots), and [BYOK model provider keys](/set-up/bring-your-own-key). |
+| **Account and billing** (`account`) | Organization owners (self-serve cloud) | `plan` (`trial` starts a free trial when eligible; `credits`, `pro`, and `pro-annual` return a Stripe checkout or setup URL), `credits.purchase` (`{packId, autoReload, reloadThresholdCredits?}` returns a Stripe checkout URL), and `credits.autoReload` (`{packId, thresholdCredits, chargeNowIfBelowThreshold?}` or `reset` to disable). | **Read-only:** `subscriptionStatus`, `trialEndsAt`, `hasPaymentMethod`, `paidSeats`, `seatsAssigned`, `memberCount`, `offer`, `credits.balance`, `credits.packs`, `pricing.*`, and `onboarding`. **UI / Stripe portal only:** payment methods, invoices, and [spending limits](/plans-and-pricing/usage-and-spending-limits). |
+| **Knowledge Health** (`knowledge-health`) | Organization owners (and members when enabled by an admin) | `schedule.frequency` (`off`, `weekly`, `biweekly`, `monthly`), `schedule.dayOfWeek`, `schedule.dayOfMonth`, `schedule.timezone`, and `sources.excludedConnectors`, `sources.excludedSpaces`, and `sources.excludedRepos` (`add` or `remove` one connected app, Space, or repository at a time by name or ID). | **Read-only:** `schedule.nextRunAt`, `sources.includedSpaces`, `sources.includedRepos`, `sources.external`, `categories`, `externalLanes.*`, `membersCanEditSettings`, and `lastRun`. **UI only:** [Knowledge Health rules](/knowledge-health/set-up/set-knowledge-health-rules) (**Knowledge Health → Settings → Rules**). |
+| **Dev environment** (`environment`, web and Slack chat only) | Organization owners | `defaultRef`, `image`, `setupCommand`, `devCommand`, `ports`, `envVars` (`add` or `remove` `{key, value}`), `secrets` (`add` or `remove`; write-only, values are never read back), and `personalEnvVars` (`add` or `remove` key declarations `{key, required, description?, helpUrl?}`). If the repo defines `.falconer/environment.yaml`, that file overrides these settings. | **Read-only:** `name`, `slug`, and `repoFullName`. **UI only:** creating or deleting an environment (**Settings → Organization settings → Environments**), and each member’s personal environment variable values. |
+
+## Use settings from MCP, the CLI, and the API
+
+Coding agents connected through [Falconer MCP](/mcp-and-cli/quickstart) and scripts using the [Falconer CLI](/mcp-and-cli/cli) or REST API use the same settings engine (`read_settings` and `edit_settings`).
+
+- **Supported scopes over MCP, CLI, and REST:** `user`, `document`, `folder`, `space`, `org`, `account`, and `knowledge-health` (hosted MCP only). The `conversation`, `file`, and `environment` scopes apply only in web and Slack chat.
+- **Inspect before editing:** Every read returns `value` (set at that scope, or `null` when inherited), `effectiveValue`, `source`, and a `version` hash. Pass `includeSchema: true` (`--schema` in the CLI) to see allowed values, types, and whether each key is editable, and pass `ifVersion` (`--if-version` in the CLI) on writes to prevent overwriting concurrent changes.
+- **Approvals outside the web app:** Changes to organization `customInstructions` and folder, Space, or organization `autoUpdate` settings return `requires_confirmation` with a preview until you resend the call with `confirmed: true` (`--yes` in the CLI) after the user approves. Other held changes (such as sharing a document publicly or with new people) must be approved in the Falconer app.
+
+In the Falconer CLI:
+
+```bash
+# Read your personal settings with schema details
+falconer settings get user --schema
+
+# Set custom instructions on a Space by Space ID
+falconer settings set space 12 customInstructions "Use sentence case headings and active voice."
+
+# Turn on auto-update for a folder in Review mode and approve the preview
+falconer settings set folder 114435 autoUpdate true --json-value --yes
+falconer settings set folder 114435 autoUpdateMode draft_approval --yes
+
+# Reset a document's auto-update setting so it inherits from its folder again
+falconer settings reset document <doc-uuid> autoUpdate
+```
+
+For full MCP tool schemas, see the [MCP tools reference](/mcp-and-cli/tools-reference#settings-account-and-billing).
