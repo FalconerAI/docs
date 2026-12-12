@@ -1,0 +1,25 @@
+---
+title: Manage Knowledge Health rules
+description: Edit, pause, or delete Knowledge Health rules, and see how rule changes affect open and ignored findings.
+sidebar:
+  order: 2
+---
+
+When you edit, pause, or delete a rule in **Knowledge Health → Settings → Rules**, the next scan re-evaluates your open and ignored findings against your updated rules. To add a new rule, see [Set Knowledge Health rules](/knowledge-health/set-up/set-knowledge-health-rules).
+
+## How rule changes affect existing findings
+
+When a scan starts, it snapshots your enabled rules and re-evaluates existing findings before looking for new ones. Changes saved during a running scan take effect on the next scan.
+
+- **Added or edited rules:** Knowledge Health checks open findings against the updated rules, marks newly excluded findings **Ignored** (quoting the rule as the reason), and updates any changed severities.
+- **Paused or deleted rules:** If you edit, pause, or delete a rule that automatically ignored a finding, the next scan re-evaluates that finding and reopens it if the issue still holds. Knowledge Health never reopens findings that a person manually ignored.
+- **Conflicting rules:** When two rules conflict, the more specific rule wins. If neither rule is more specific, Knowledge Health applies neither and notes the conflict in the run report.
+
+## Edit, pause, or delete rules
+
+Under **Your rules**, each row shows the rule text, who last updated it, and the date of the change.
+
+- **Read a multi-line rule:** Click the chevron on a row to expand it. Only one rule expands at a time.
+- **Pause or resume a rule:** Toggle the switch next to a rule, then click **Save**. Paused rules show a **Paused** badge, and scans skip them.
+- **Edit a rule:** Hover over the row, click **Rule actions**, and select **Edit**. Press **Cmd+Enter** (**Ctrl+Enter** on Windows and Linux) to apply the edit, or **Esc** to undo without closing the window. Edited rules show an **Edited** badge until you click **Save**.
+- **Delete a rule:** Click **Rule actions**, select **Delete**, and click **Save**.
