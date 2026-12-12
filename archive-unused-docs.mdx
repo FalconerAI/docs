@@ -1,0 +1,34 @@
+---
+title: Archive unused docs
+description: "Archive outdated or abandoned docs in one click from Knowledge Health."
+sidebar:
+  order: 4
+---
+
+Knowledge Health flags unused documents under **Stale doc** with an **Archive** tag and groups related docs from the same folder or series into one finding so you can archive them in one click.
+
+![An open Archive finding in Knowledge Health showing three superseded onboarding drafts, the replacement guide, and the Archive 3 documents button](images/kh-archive-finding-2x.png)
+
+## Archive docs from a finding
+
+1. Select **Knowledge Health** in the sidebar.
+2. Filter by **Tags** > **Archive** to list all open archive findings.
+3. Click a finding to review the **Documents** list, **Replaced by** link (when a newer doc supersedes them), and **Why archive** reason.
+4. Click **Archive N documents**, then click **Archive N documents** again in the confirmation prompt.
+
+Falconer archives the listed documents and marks the finding **Resolved**. Archived documents leave search, the sidebar, and Knowledge Health, and can be restored from the document or the **Archive** page.
+
+If **Archive N documents** is disabled because you don’t have edit access to one of the documents or an uncited document is nested under it, hover over the button to see the reason, or click **Assign to Falcon**.
+
+For pages in a connected source such as Notion, Confluence, or Google Drive, the finding shows **Open in &lt;source>** instead. Archive the page in that tool, then click **Resolve**.
+
+## What Knowledge Health flags to archive
+
+Knowledge Health evaluates what a document says first, then checks usage signals from the last 90 days (human edits, web views, agent reads through MCP, CLI, or the API, comments, active owners, and backlinks) to confirm the doc is no longer needed:
+
+- **Superseded docs:** Older versions replaced by a newer guide or specification.
+- **Retired products or processes:** Runbooks, checklists, or workflows for decommissioned systems.
+- **Finished one-off docs:** Past meeting notes, event plans, offsite itineraries, and completed project plans.
+- **Empty or abandoned drafts:** Stubs and template pages that were never finished.
+
+Launch posts, release notes, blog posts, and connected website pages are kept as public records and are never flagged to archive.
