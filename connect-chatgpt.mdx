@@ -1,0 +1,80 @@
+---
+title: Connect ChatGPT
+description: Install Falconer from the ChatGPT plugin directory to search, read, create, and update Falconer documents, issues, and Knowledge Health findings from ChatGPT.
+sidebar:
+  order: 7
+---
+
+Install Falconer from the [ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ad6a514f43081918327fddada3cbcd7?search=Falconer&q=Falconer) to search, read, create, and edit your team’s Falconer documents, connected engineering work, and Knowledge Health findings directly from ChatGPT without configuring an MCP server URL.
+
+![The Falconer page in the ChatGPT plugin directory showing the Install plugin button and example prompts](images/chatgpt-falconer-plugin-2x.png)
+
+## Install the Falconer plugin in ChatGPT
+
+1. Open [Falconer in the ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ad6a514f43081918327fddada3cbcd7?search=Falconer&q=Falconer), or click **Plugins** in the ChatGPT sidebar and search for `Falconer`.
+2. Click **+ Install plugin** (or **+** next to Falconer).
+3. When ChatGPT opens Falconer in your browser, sign in with your Falconer account and approve the connection.
+
+If you do not have a Falconer account yet, signing in during step 3 automatically creates your account and workspace.
+
+## Use Falconer in ChatGPT
+
+Once connected, ChatGPT uses your Falconer permissions and only accesses documents, Spaces, and connected sources you can view or edit.
+
+Copy and run any of these prompts in ChatGPT:
+
+**Verify your workspace connection**
+
+```plaintext
+List my Falconer organizations and search Falconer for our onboarding guide.
+```
+
+If your account belongs to more than one Falconer organization, tell ChatGPT which `organizationId` to use for the rest of the conversation.
+
+**Read and update a document**
+
+```plaintext
+Read our staging deployment runbook in Falconer and insert a troubleshooting step for Redis connection timeouts after the Prerequisites section.
+```
+
+When [custom instructions](/set-up/set-custom-instructions) apply to a document or folder, `read` returns those rules along with a `rulesHash` that ChatGPT passes on every content edit.
+
+**Triage Knowledge Health findings**
+
+```plaintext
+Show our Falconer Knowledge Health summary and list any critical contradiction findings.
+```
+
+**Search connected code, pull requests, and issues**
+
+```plaintext
+Search our connected GitHub pull requests from this week and draft a release notes doc in Falconer.
+```
+
+## Tool differences in the ChatGPT plugin
+
+The ChatGPT plugin connects to Falconer’s hosted MCP server using the `falconer-openai-plugin` OAuth client, which hides a small set of tools and uses direct alternatives instead:
+
+| Hidden in the ChatGPT plugin | What to use in ChatGPT instead |
+| --- | --- |
+| `ask_falcon` | `search` and `read` to find and read Falconer documents, plus `code_search`, `github_pull_request_search`, `issue_search`, `slack_thread_search`, and `meeting_notes_search` for connected sources. |
+| `apply_document_edits` | `replace_document_content`, `insert_document_content`, `delete_document_content`, or `overwrite`. |
+| `document_search`, `source_tree` | `search`, `get_nav_tree`, `get_folder`, and `list_nav_children`. |
+| `git_raw` | `code_search`, `code_tree`, `read_file`, `github_pull_request_search`, and `github_pull_request_get`. |
+| `read_settings`, `edit_settings`, `create_billing_portal_session` | Manage workspace, user, and billing settings in the Falconer web app or another MCP client. See [Manage settings through the agent](/set-up/manage-settings-through-the-agent). |
+| `set_docs_custom_domain`, `activate_docs_custom_domain` | Configure custom domains from your Space’s public docs settings in Falconer. |
+
+For the full list of available tools, see the [MCP tools reference](/mcp-and-cli/tools-reference). To connect Codex CLI, Claude, or Cursor instead, see [Connect MCP](/mcp-and-cli/connect).
+
+## Disconnect ChatGPT
+
+Open **Plugins** in the ChatGPT sidebar and remove **Falconer**. Because the ChatGPT plugin is not listed under **Settings → Personal settings → Connected accounts** in Falconer, removing the plugin in ChatGPT is how you revoke its access.
+
+## Troubleshooting
+
+| Problem | What to do |
+| --- | --- |
+| **ChatGPT says authentication is required** | Remove and reinstall the Falconer plugin in ChatGPT to complete the browser OAuth flow again. |
+| **ChatGPT cannot pick an organization** | Ask ChatGPT to call `list_organizations`, then tell it which `organizationId` to pass on subsequent tool calls. |
+| **A document edit is refused with `custom_instructions_required`** | Ask ChatGPT to call `read` on the document first and pass the returned `rulesHash` as `customInstructionsHash`. |
+| **Organization credits are exhausted** | Ask an organization owner to add credits in **Settings → Billing**. |
