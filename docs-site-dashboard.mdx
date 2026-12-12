@@ -1,0 +1,132 @@
+---
+title: Docs site dashboard
+description: Reference for the Space dashboard tabs covering site checks, broken links, builds, reader and agent feedback, Knowledge Health findings, and auto-update history.
+sidebar:
+  order: 5
+---
+
+Every Space with a docs site includes a dashboard at the top of the Space page for monitoring site checks, broken links, builds, reader and agent feedback, Knowledge Health findings, and auto-update activity.
+
+![The Docs site dashboard on a Space page showing the live site card, the Checks, Docs, Builds, Feedback, Knowledge health, and Auto-update history tabs, the AFDocs Agent readiness score, and Broken links grouped by page](images/docs-site-dashboard-inklings-2x.png)
+
+## Site header and status card
+
+Teammates with edit access to the Space see the dashboard and site card at the top of the Space page. Above the tabs, the header and site card control the published site:
+
+| Control | Who can use it | What it does |
+| --- | --- | --- |
+| **Publish site** / **Preview** | Organization owners (**Publish site**); Space editors (**Preview**) | **Publish site** starts a new build and publishes it to the live site as soon as the build succeeds (its menu also offers **Preview in a new tab**). Non-owner Space editors see **Preview**, which builds and opens a private preview in a new tab. |
+| **Site address and status badge** | Space editors and owners | Shows `<subdomain>.falconer.site` (plus your [custom domain](/public-docs/custom-domain) when active) and a **Live** link or **Not published** badge. |
+| **Unpublish** | Organization owners | Takes the live site offline immediately while keeping past builds so you can republish later. |
+| **Site configuration** | Space editors (view); organization owners (edit) | Opens the [site configuration dialog](/public-docs/customize-your-site) (`?site=site-identity`). |
+
+## Dashboard tabs
+
+Switch tabs on the Space page or link directly to a tab with `?dashboard=<tab>`:
+
+| Tab | URL parameter | Badge count | What it shows |
+| --- | --- | --- | --- |
+| **Checks** | `?dashboard=checks` | Failing and warning agent readiness checks + broken links | [AFDocs](https://afdocs.dev/) agent readiness score and broken internal links from the latest build or preview |
+| **Docs** | `?dashboard=docs` | None | Folders and documents inside the Space |
+| **Builds** | `?dashboard=builds` | None | Numbered build history, search index status, private previews, and rollback controls |
+| **Feedback** | `?dashboard=feedback` | None | Per-page reader thumbs ratings and comments from readers, the Ask assistant, and external agents |
+| **Knowledge health** | `?dashboard=knowledge-health` | Open findings on site pages | Open Knowledge Health findings affecting pages published on this site |
+| **Auto-update history** | `?dashboard=auto-update-history` | None | Log of Space auto-update setting changes and document updates proposed or applied by Falconer (visible when you have permission to edit the Space’s auto-update setting) |
+
+## Checks
+
+The **Checks** tab reports the timestamp of the last check (`Last checked <time>`) and groups build checks into two sections. Build or preview the site again to refresh both sections.
+
+### Agent readiness
+
+Evaluates every page in the build with [AFDocs](https://afdocs.dev/) to measure how well AI agents can discover and read your documentation:
+
+- **Score ring (`0` to `100`):** Overall agent readiness score across all tested pages.
+- **Check summary:** Counts of passed checks, warnings, and failed checks across **Content** (such as frontmatter descriptions and clean Markdown structure) and **Host** (`llms.txt`, `llms-full.txt`, Markdown twins, and `sitemap.xml`). See [Agent-ready docs](/public-docs/agent-ready-docs).
+
+### Broken links
+
+Lists internal links that failed validation during the latest build or preview, grouped by the page they appear on. Click a page title to open it in the editor. Each row shows the link text, the target path, an occurrence multiplier (`×2`, `×3`) when the same broken link appears more than once on that page, and the failure reason:
+
+| Reason | Meaning |
+| --- | --- |
+| **Page not found** | The target path does not match any published page or redirect on the site. |
+| **Heading not found** | The target page exists, but the `#anchor` fragment does not match any heading on that page. |
+| **Doc not published to this site** | The link references a Falconer document that is not linked into this Space’s **Docs** navigation. |
+
+## Docs
+
+The **Docs** tab displays the folders and documents in the Space so you can browse, sort, and open pages without leaving the dashboard.
+
+## Builds
+
+The **Builds** tab lists numbered build snapshots. Anyone with edit access to the Space can start a build (**New build**), cancel a queued build, preview a finished build, or retry search indexing (**Index docsite**); organization owners can publish, roll back, or delete builds. Falconer retains the 5 most recent builds plus the currently published build, and keeps up to 5 private preview builds per user.
+
+| Build status | Meaning |
+| --- | --- |
+| **Queued** | Waiting for an available builder (can be canceled). |
+| **Building** | Rendering pages, stylesheets, and social images. |
+| **Indexing** | Pages are built and being indexed for site search and Ask the docs. |
+| **Indexed** | Build and search index are complete and ready to publish. |
+| **Failed** | The build stopped or timed out. Start a new build to retry. |
+| **Indexing failed** / **Indexing stalled** / **Not indexed** | The build succeeded, but search indexing did not complete. Click **Index docsite** on the build row to retry indexing without rebuilding pages. |
+
+See [Build, preview, and publish](/public-docs/build-and-publish) for the full build, preview, and rollback workflow.
+
+## Feedback
+
+The **Feedback** tab aggregates page ratings and comments submitted on the live site. Configure collection in **Site configuration → Feedback** (**Thumbs rating** is on by default; **Agent feedback** is off by default).
+
+### Filter bar
+
+When **Agent feedback** is enabled or comments exist, filter the table and comments with:
+
+- **Source:** `Ask assistant` (the site’s built-in docs assistant) or `Outside agent` (external agents submitting feedback over HTTP or MCP)
+- **Agent:** Specific named agents (such as `claude-code` or `cursor`) or `Unnamed` (shown when at least one named agent has submitted feedback)
+- **Rating:** `Helpful`, `Not helpful`, or `No rating`
+- **Page:** One or more published pages on the site
+- **Date:** `Last 7 days`, `Last 30 days`, `Last 90 days`, or `All time`
+- **Find in comments:** Free-text search across comment bodies (displays up to the 200 most recent matching comments)
+
+### Page ratings and comments table
+
+Each row shows the page title (linked to the editor), its published route, **Yes** and **No** thumbs counts, and the **Helpful** percentage:
+
+- **Green:** `70%` or higher
+- **Amber:** `40%` to `69%`
+- **Red:** Below `40%`
+
+Click any row with a chevron to expand its individual comments, showing the comment text, source label (`Reader`, `Ask assistant`, `Agent · <name>`, or `Agent` when unnamed), rating (`Helpful` or `Not helpful`), and relative timestamp.
+
+## Knowledge health
+
+The **Knowledge health** tab filters your organization’s [Knowledge Health](/knowledge-health/overview) findings down to open findings that cite pages published on this docs site:
+
+- **Copy as Markdown:** Copies all open findings on the site as structured Markdown to paste into a coding agent or issue tracker. See [Export findings to coding agents and Linear](/knowledge-health/find-issues/export-findings-to-coding-agents-and-linear).
+- **Finding drawer:** Click any finding row (`?dashboard=knowledge-health&siteFinding=<id>`) to inspect the cited pages and evidence and click **Assign to Falcon**, **Resolve**, or **Dismiss** without leaving the Space.
+
+## Auto-update history
+
+The **Auto-update history** tab appears for teammates who have permission to edit the Space’s [auto-update setting](/update/auto-update-folders-and-spaces). Its tab icon is highlighted when auto-update is on for the Space and dimmed when auto-update is off.
+
+Each entry in the feed records either a change to auto-update settings in the Space or an update Falconer proposed or applied:
+
+- **Actor and timestamp:** Who changed the setting, or `Falconer` for automated document updates, with the relative time.
+- **Summary and documents:** What changed, followed by links to every affected document (click **+N more** to expand large batches).
+- **Recipients:** Click **Sent to N people** to see which reviewers or owners were notified.
+
+## Manage your docs Space with Falcon
+
+You can inspect and act on your docs Space from Falconer chat, Slack, or an [MCP client](/mcp-and-cli/connect) using these prompts:
+
+```plaintext
+List the open Knowledge Health findings on the Inklings Docs Space and assign the stale doc findings to Falcon.
+```
+
+```plaintext
+Turn on auto-update in Review mode for the Inklings Docs Space.
+```
+
+```plaintext
+Start a new build for the Inklings Docs site and check its status.
+```
