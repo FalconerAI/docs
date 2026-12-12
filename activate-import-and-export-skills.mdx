@@ -1,0 +1,107 @@
+---
+title: Activate, import and export skills
+description: Set skills to run automatically, on request, or in specific Slack channels and docs sites, attach scripts and reference files, and import or export skill packages from ZIPs or GitHub.
+sidebar:
+  order: 3
+---
+
+Set when Falcon loads a [skill doc](/use-cases/skill-docs/create-skill-docs), attach companion scripts and reference files, and import or export skill packages as ZIP archives or from GitHub.
+
+![The Agent skills page showing the Import skill menu, In specific places and Automatic activation settings, and the Assets panel with attached scripts and Download package](images/skill-activation-and-assets-2x.png)
+
+## Choose when a skill activates
+
+With edit access, set activation on **Skills** (`/skills`) in the **Activation** column, in the skill editor under **⋮ → Details → Properties → When to apply**, or in chat.
+
+| Mode | API and MCP value | When Falcon loads the skill |
+| --- | --- | --- |
+| **On request** (default) | `manual` | Only when someone selects it from **/** or **+ → Skills** in chat. See [Use skill docs](/use-cases/skill-docs/use-skill-docs). |
+| **Automatic** | `automatic` | Whenever a request matches the skill’s description. Setting an organization-wide skill to **Automatic** requires an **organization owner** (and asks for confirmation in chat or MCP). |
+| **In specific places** | `in_context` | Automatically in the **Slack channels** (`slack_channel:<teamId>:<channelId>`) and published **Docs sites** (`public_docs:<folderId>`) you select. Switching modes clears the selected places. |
+
+When you choose **In specific places**, select channels under **Slack channels** and sites under **Docs sites** (on `/skills`, click the pencil icon to open the pickers). Or ask Falcon in chat:
+
+```text
+Set the "Triage support questions" skill to activate in #support and on the Falconer Docs site.
+```
+
+### Opt out of an automatic skill for yourself
+
+To stop an **Automatic** or **In specific places** skill from loading unprompted for you, open **Skills** (`/skills`) and uncheck **Enable for me** under **For my agents** (or **All**). This affects only your account, and you can still run the skill with **/**.
+
+## Attach scripts, templates, and reference files
+
+Attach companion files to a skill instead of pasting scripts, schemas, or templates into the document body:
+
+1. Scroll to **Assets** at the bottom of the skill document.
+2. Click **+ Add** and select **Upload files**, **New text file**, or **New folder**.
+3. Use the row menu (**⋯**) to **Replace file**, **Rename or move**, or **Delete**.
+
+Or ask Falcon in chat:
+
+```text
+Add scripts/collect_metrics.py to the "Generate weekly report" skill to group merged PRs by author.
+```
+
+### How Falcon runs attached files and dependencies
+
+- **Limits:** Up to **500 files** and **200 MB** total (**50 MB** per file). Paths are relative to the skill root and cannot use `..` or `SKILL.md`.
+- **Execution:** Loading a skill pins its instructions and files for the conversation without running scripts. Falcon reads text files on demand and mounts the package at `/tmp/falconer-skills/<documentId>/<hash>` during `run_code` and `run_shell`.
+- **Dependencies:** Declare `apt`, `pip`, or `npm` packages in the skill’s YAML frontmatter so Falcon installs them before running scripts:
+
+```yaml
+---
+name: generate-weekly-report
+description: Use when compiling weekly engineering updates from merged pull requests, Linear issues, and notes.
+dependencies:
+  apt:
+    - jq
+  pip:
+    - pandas==2.2.3
+  npm:
+    - tsx
+---
+```
+
+## Import and export skill packages
+
+Falconer uses the Agent Skills package layout: a `SKILL.md` file (at the archive root or inside a single top-level `<name>/` folder) plus any companion files and folders.
+
+`SKILL.md` requires YAML frontmatter with:
+
+- `name`: `a-z`, `0-9`, and `-`, up to 64 characters.
+- `description`: 1 to 1,024 characters describing when to load the skill.
+- Optional fields (`license`, `compatibility`, `metadata`, `dependencies`, and `allowed-tools`) are preserved on import and export.
+
+### Import a new skill from a ZIP, GitHub, or a URL
+
+1. Open **Skills** (`/skills`) and click **Import skill**.
+2. Choose a source:
+   - **Upload ZIP**: Pick an unencrypted `.zip` file from your computer.
+   - **From GitHub**: Select a connected repository, enter the **Folder** holding `SKILL.md` (such as `skills/weekly-report`), optionally set a **Branch**, and click **Import skill**.
+   - **From URL**: Enter a public `https://` link to a skill `.zip` and click **Import skill**.
+
+Imported skills start in **My skills** as **On request**. GitHub and URL imports are one-time copies and do not auto-sync.
+
+### Update an existing skill from a package
+
+1. In the skill document, open **⋮ → Details → Properties → Package**.
+2. Click **Import package** to upload a `.zip`, or **Update from `<source>`** if the skill was imported from GitHub or a URL.
+3. Review the **Added**, **Changed**, and **Removed** files and click **Replace contents**.
+
+### Export a skill as a ZIP
+
+In the skill document, scroll to **Assets** and click **Download package** to export `<name>.zip` with `SKILL.md` (including normalized `name` and `description` frontmatter) and all attached files.
+
+## Manage skill packages through MCP
+
+Clients connected to the hosted [Falconer MCP server](/mcp-and-cli/tools-reference) can read, edit, import, and download skill packages:
+
+| Tool | What it does |
+| --- | --- |
+| `read` | Returns the skill’s Markdown, file inventory, and `packageHash`. |
+| `read_skill_resource` | Reads one file by `path` and `packageHash` (inline text or a 15-minute download link for binaries). |
+| `download_skill_package` | Returns a 15-minute signed download link for `<name>.zip` using `documentId` and `packageHash`. |
+| `write_skill_file`, `move_skill_file`, `delete_skill_file`, `create_skill_folder` | Creates, replaces (`expectedHash`), moves, or deletes companion files and folders. |
+| `import_skill_package` | Creates or replaces (`documentId`, optional `dryRun: true`) a skill from an `uploadId`, public `url`, or connected GitHub `repository` and `path`. |
+| `edit_settings` | Sets `type: "skill"`, `activation` (`manual`, `automatic`, `in_context`), `contextKeys`, and `description` on `scope: "document"`. See [Manage settings through the agent](/set-up/manage-settings-through-the-agent). |
