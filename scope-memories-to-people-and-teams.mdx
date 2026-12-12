@@ -1,0 +1,80 @@
+---
+title: Scope memories to people and teams
+description: Save private, team, and company memories in Falconer chat or Slack, and replace or delete outdated memories.
+sidebar:
+  order: 6
+---
+
+When you ask Falcon to remember a fact, decision, or preference in [Falconer chat](https://falconer.com/home) or [Slack](/ask/capture-decisions-in-slack), you choose who can see it: only you (**private**), specific SCIM teams and colleagues (**team**), or everyone in your workspace (**company**). When a fact changes, Falcon detects conflicts with existing memories so you can replace or delete them.
+
+![Falconer chat showing a Stored memory card scoped to the Platform team and a colleague, followed by a conflict prompt offering to replace the old fact](images/scope-and-replace-memory-2x.png)
+
+## Choose a memory scope
+
+Every memory requires a visibility scope. Only people included in that scope can retrieve or cite the memory in later answers.
+
+| Scope | Who can see and use the memory | Confirmation line |
+| --- | --- | --- |
+| **Private** (`private`) | Only you. | `Visible only to you.` |
+| **Team** (`team`) | You, plus the identity-provider (SCIM) groups, specific organization members (by email), or both that you name. | `Visible to the <Team> team, <email> and you.` |
+| **Company** (`company`) | Everyone in your Falconer organization. | `Visible to everyone in the company.` |
+
+If your prompt does not state who should see the memory, Falcon does not guess. It lists the SCIM teams you belong to and asks you to choose **private**, a **team** (or specific colleagues by email), or **company** before saving anything.
+
+## Save a scoped memory
+
+State the audience in your prompt in Falconer web chat, the editor chat sidebar, or Slack (`@Falcon`).
+
+**Private memory (only you)**
+
+```plaintext
+Remember for me: I review pull requests in the morning and prefer concise summaries with file paths.
+```
+
+**Team memory (one or more SCIM teams, specific colleagues, or both)**
+
+```plaintext
+Remember for the Platform team and maya@acme.com: staging deploys freeze on Fridays after 2pm PT.
+```
+
+**Company memory (everyone in the organization)**
+
+```plaintext
+@Falcon remember for everyone: customer-facing API deprecations require a 90-day notice period.
+```
+
+- **Thread context:** In a multi-message Slack thread or chat conversation, you can write `@Falcon remember this for the Platform team` (or `remember the above`), and Falcon summarizes the thread into a standalone fact.
+- **Procedures become skills:** If you ask Falcon to remember a repeatable checklist or workflow rather than a single fact, Falcon saves it as a [skill doc](/use-cases/skill-docs/create-skill-docs) with the same private, team, or company scope.
+- **Author attribution for personal questions:** Each memory records its author. When someone asks about “my” preferences or responsibilities, Falcon only uses memories created by that person, even if another teammate shared a memory with their team or the company.
+
+## Replace a conflicting or outdated memory
+
+Memories are not edited in place. To update a fact or change who can see it, replace the memory:
+
+1. Tell Falcon the updated fact and scope in chat or Slack.
+2. If the new fact contradicts an existing memory you can access, Falcon shows both the existing memory and the new normalized fact and asks whether to replace it.
+3. Confirm the replacement. Falcon deletes the old memory from search and the knowledge graph and stores the new fact.
+
+If you ask Falcon to remember a fact that is already stored with the same meaning, Falcon lets you know it is already memorized instead of saving a duplicate.
+
+To change a memory’s visibility scope (for example, from **private** to **team**), ask Falcon to delete the private memory and save it for your team:
+
+```plaintext
+Replace my private memory about the staging deploy freeze and share it with the Platform team instead.
+```
+
+## Delete a memory
+
+You can delete any memory that is visible to you.
+
+1. Ask Falcon in web chat or Slack to forget or delete the memory.
+2. Falcon searches your accessible memories and shows the matching fact (or lists the matches if more than one memory fits).
+3. Confirm which memory to delete. Falcon permanently removes it from the database, search index, and knowledge graph.
+
+```plaintext
+Forget the memory about the Friday staging deploy freeze.
+```
+
+```plaintext
+@Falcon what memories do we have about the v1 billing webhook, and delete the outdated one.
+```
