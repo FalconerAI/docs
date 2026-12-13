@@ -1,0 +1,48 @@
+---
+title: Intercom
+description: Sync published Intercom Help Center articles for search and Knowledge Health audits, and trigger automations from Intercom conversations and tickets.
+sidebar:
+  order: 18
+---
+
+Connect Intercom so the published articles in your Intercom Help Center are searchable alongside your internal documentation and audited by [Knowledge Health](/knowledge-health/overview), and use Intercom conversation and ticket events to trigger automations.
+
+![The Connect to Intercom dialog showing the Workspace region selector for United States, Europe, and Australia and the read-only access summary](images/intercom-integration-2x.png)
+
+## What’s synced
+
+- **Published Help Center articles:** Falconer syncs published articles (`state: "published"`) across your Intercom Help Centers and collections, preserving the Help Center and collection hierarchy.
+- **Drafts and unpublished articles:** Drafts and archived articles are not indexed. When an article is unpublished or deleted in Intercom, Falconer removes it on the next sync.
+- **Read-only article access:** The organization integration only reads Help Center articles and never modifies content in Intercom.
+- **Conversations and tickets:** Intercom conversations and tickets are not bulk-indexed into document search. Instead, they can start event-triggered automations (`intercom.conversation` and `intercom.ticket`), or be queried live when you connect the personal **Intercom** MCP preset (`https://mcp.intercom.com/mcp`) under **Integrations → Personal**.
+
+## What you can do
+
+- Search Intercom Help Center articles alongside internal engineering docs, runbooks, and code.
+- Audit Help Center articles in [Knowledge Health](/knowledge-health/overview) to flag support articles that drift from product changes.
+- Trigger automations when customers or teammates open, reply to, assign, snooze, rate, or close an Intercom conversation (`intercom.conversation`) or ticket (`intercom.ticket`).
+
+Copy and run any of these prompts in Falconer chat:
+
+```plaintext
+Check whether our Intercom Help Center articles on SSO setup match our latest authentication runbook.
+```
+
+```plaintext
+Create an automation that runs when an Intercom ticket moves to resolved and checks if we should update our Help Center.
+```
+
+## Connect Intercom
+
+Connecting Intercom at the organization level requires organization owner permission.
+
+1. Go to **Integrations** from the bottom-left menu.
+2. Click **Connect** next to **Intercom**.
+3. Select your **Workspace region** (**United States**, **Europe**, or **Australia**).
+4. Click **Connect with Intercom** and approve read-only access to your Help Center articles in Intercom.
+
+To let Falcon call Intercom’s live MCP tools using your own account, open the **Personal** tab on **Integrations** and click **Connect** on the **Intercom** MCP preset (`https://mcp.intercom.com/mcp`).
+
+## Manage or disconnect Intercom
+
+Click **Manage** on the **Intercom** card to check the connection status and when articles were last synced. Click **Reconnect** to re-authorize with Intercom, or click **Disconnect** to remove the connection and delete synced Intercom articles from Falconer.
