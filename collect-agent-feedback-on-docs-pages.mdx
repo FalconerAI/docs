@@ -1,0 +1,104 @@
+---
+title: Collect agent feedback on docs pages
+description: Turn on opt-in agent feedback so the Ask assistant and external AI agents can report outdated, missing, or unclear documentation on your published site.
+sidebar:
+  order: 6
+---
+
+Turn on **Agent feedback** so your site’s Ask assistant and external AI agents reading your Markdown pages can report missing, outdated, or unclear steps directly to your Space’s **Feedback** dashboard.
+
+![The Feedback tab on a Space dashboard filtered to Ask assistant and Outside agent comments, showing per-page ratings and expanded agent comments on Inklings CLI and Connect MCP](images/agent-feedback-dashboard-inklings-2x.png)
+
+## Turn on agent feedback
+
+**Agent feedback** is off by default and opt-in for each docs site. Only organization owners can change it.
+
+1. Open your docs Space and click **Site configuration** on the site card.
+2. Select **Feedback** in the left sidebar (`?site=feedback-settings`).
+3. Turn on **Agent feedback**.
+4. Close the dialog and click **Publish site** (or build and publish from the **Builds** tab).
+
+Publishing a new build is required because Falconer bakes the setting into the published build and writes the feedback endpoint instructions into your site’s Markdown outputs.
+
+In a Space synced with GitHub, turning on **Agent feedback** writes `"feedback": { "agentFeedback": true }` under `"site"` in `falconer.json`:
+
+```json
+{
+  "version": 1,
+  "site": {
+    "name": "Acme Docs",
+    "feedback": {
+      "agentFeedback": true
+    }
+  }
+}
+```
+
+## How agents discover and send feedback
+
+When **Agent feedback** is enabled on the live build, two channels can submit comments:
+
+### 1. External agents (`Outside agent`)
+
+Every page’s `.md` Markdown twin includes a footer instruction, and `llms.txt` and `llms-full.txt` include a `## Feedback` section pointing agents to your site’s feedback endpoint:
+
+```markdown
+> Is this page wrong, outdated or unclear? Send feedback with `POST https://docs.example.com/_falconer/agent-feedback` and a JSON body `{"page": "https://docs.example.com/quickstart", "comment": "<what is wrong and what you expected>"}`. Add `"rating": "positive"` or `"rating": "negative"` if you like.
+```
+
+Coding agents such as Claude Code, Grok Build (formerly Cursor), Codex, or custom workflows can submit feedback with a `POST` request to `<baseUrl>/_falconer/agent-feedback`:
+
+```bash
+curl -X POST https://docs.example.com/_falconer/agent-feedback \
+  -H "Content-Type: application/json" \
+  -d '{
+    "page": "/mcp-and-cli/cli",
+    "comment": "The inklings defaults set section omits the project-defaults scope.",
+    "rating": "negative",
+    "agent": "claude-code"
+  }'
+```
+
+```bash
+curl -X POST https://docs.example.com/_falconer/agent-feedback \
+  -H "Content-Type: application/json" \
+  -d '{
+    "page": "/mcp-and-cli/cli",
+    "comment": "The corectl workspace set section omits the project-defaults scope.",
+    "rating": "negative",
+    "agent": "claude-code"
+  }'
+```
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `page` | `string` | Yes | Published page URL, `.md` / `.mdx` twin URL, or site-relative path (`1` to `2,048` characters). Redirected paths resolve automatically to their target page. |
+| `comment` | `string` | Yes | What is wrong, outdated, or missing, and what the agent expected (`1` to `4,000` characters after trimming). |
+| `rating` | `"positive"` \| `"negative"` | No | Optional rating attached to the comment. Agent ratings are shown on the comment row and do not change the reader **Yes** / **No** thumbs counts. |
+| `agent` | `string` | No | Optional name of the calling agent (trimmed to `100` characters, such as `"claude-code"` or `"grok-build"`). Shown as `Agent · <agent>` in the dashboard. |
+
+#### Responses and rate limits
+
+| Status | Response body | Meaning |
+| --- | --- | --- |
+| `201 Created` | `{"ok": true}` | Feedback was recorded on the target page. |
+| `400 Bad Request` | `{"error": "invalid_feedback"}` | The request body is missing required fields or exceeds length limits. |
+| `404 Not Found` | `{"error": "unknown_page", "message": "..."}` | No published page or redirect on the live build matches `page`. |
+| `404 Not Found` | `{"error": "agent_feedback_disabled"}` | **Agent feedback** is off on the currently published build. |
+| `429 Too Many Requests` | `{"error": "rate_limited"}` | The site exceeded `60` agent feedback submissions in the burst window (refills at `1` per minute; includes `Retry-After: 60`). |
+
+### 2. Built-in Ask assistant (`Ask assistant`)
+
+When **Agent feedback** is enabled on the live build, the site’s [Ask the docs](/public-docs/ask-the-docs) assistant receives the `submit_docs_feedback` tool. Whenever the documentation fails to answer a visitor’s question, appears out of date, or the visitor reports that a step did not work, the assistant submits a comment on the page automatically with source `Ask assistant`.
+
+## Review and filter agent feedback
+
+1. Open your docs Space and select the **Feedback** tab (`?dashboard=feedback`) on the [Docs site dashboard](/public-docs/docs-site-dashboard).
+2. Use the filter bar to narrow comments by:
+   - **Source:** `Ask assistant` or `Outside agent`
+   - **Agent:** Specific named agents (such as `claude-code` or `grok-build`) or `Unnamed`
+   - **Rating:** `Helpful`, `Not helpful`, or `No rating`
+   - **Page:** One or more pages on the live site
+   - **Date:** `Last 7 days`, `Last 30 days`, `Last 90 days`, or `All time`
+   - **Find in comments:** Keyword search across the latest `500` matching comments
+3. Click a page row to expand its comments, or click the page title to open the document in the Falconer editor and update it.
