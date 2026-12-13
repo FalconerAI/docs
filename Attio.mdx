@@ -1,0 +1,47 @@
+---
+title: Attio
+description: Sync companies, deals, and list entries between Attio and Falconer tables with two-way write-back, or connect Attio's hosted MCP server.
+sidebar:
+  order: 19
+---
+
+Connect Attio to keep Falconer tables in two-way sync with your CRM companies, deals, and lists, or connect Attio’s hosted MCP server so Falcon can query and update CRM records in chat.
+
+![A Falconer document table synced with Attio deals showing Deal and Company chips alongside Stage, Value, Owner, and Close date columns with two-way write-back](images/attio-integration-2x.png)
+
+## How it works
+
+Falconer supports two ways to connect Attio:
+
+- **Organization integration (synced tables with two-way write-back):** An organization owner connects your Attio workspace once under **Integrations**. Any Falconer table can then sync live rows from Attio **Companies** (`attio_companies`), **Deals** (`attio_deals`), or **List entries** (`attio_list_entries`), and edits you make to writable lookup cells write straight back to Attio. Attio records are queried live when a document opens and are not bulk-indexed into document search.
+- **Personal MCP server (`https://mcp.attio.com/mcp`):** Each teammate can also connect the **Attio** MCP preset under **Integrations → Personal** so Falcon can call Attio MCP tools directly during conversations and workflows.
+
+## What you can do
+
+- **Sync tables from Attio:** Keep a table automatically populated with rows matching your filters:
+  - **Attio companies (`attio_companies`):** Filter by `created` date, and display lookup columns such as `Domain`, `Owner`, `Location`, `Created`, `Last interaction`, or custom company attributes.
+  - **Attio deals (`attio_deals`):** Filter by `stage`, `owner` (including `Me` / `@me`), or `created` date, and display `Stage`, `Owner`, `Value`, `Company`, `Close date`, `Created`, or custom deal attributes.
+  - **Attio list entries (`attio_list_entries`):** Requires a `list` filter selecting one Attio list, plus an optional filter on `created` (`Added`) date. Displays both the list entry’s own attributes and the parent record’s attributes (`Company: ...` or `Deal: ...`).
+- **Two-way write-back from table cells:** Editing a writable lookup cell in a synced Falconer table updates the underlying Attio record or list entry immediately. Writable attribute types include status, select, multiselect, checkbox, workspace member (`actor-reference`), date (`YYYY-MM-DD`), text (excluding `name` and `description`), number, currency, rating (`0` to `5`), and single-select record references targeting a single object.
+
+Copy and run any of these prompts in a Falconer document or chat:
+
+```plaintext
+Create a table synced to Attio deals owned by me where Stage is not Closed Lost, with columns for Company, Stage, Value, and Close date.
+```
+
+```plaintext
+Add a table synced to our Attio "Target Accounts" list showing the entry status, owner, and Company domain.
+```
+
+## Connect Attio
+
+1. Go to **Integrations** from the bottom-left menu.
+2. On the **Attio** card, click **Connect**.
+3. Sign in to Attio and have an Attio workspace admin approve the connection.
+
+To also use Attio tools directly in chat through MCP, open the **Personal** tab on **Integrations**, find **Attio** under **MCP clients** (`https://mcp.attio.com/mcp`), and click **+**.
+
+## Manage or disconnect Attio
+
+Click **Configure** on the **Attio** card to open the actions menu. Select **Reconnect** to re-authorize with an Attio workspace admin, or select **Manage** to open the management dialog and click **Disconnect** to remove the organization connection.
