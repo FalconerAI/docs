@@ -1,0 +1,59 @@
+---
+title: Websites
+description: Index public websites, developer portals, and help centers so Falcon and Knowledge Health can search and audit them alongside your internal docs.
+sidebar:
+  order: 17
+---
+
+Connect any public website, such as your developer documentation, help center, changelog, or marketing site, so Falcon can cite it in answers and [Knowledge Health](/knowledge-health/overview) can audit it alongside your codebase and internal docs.
+
+![The Websites dialog showing two connected sites with page counts and last-synced timestamps, resync and remove buttons, and fields to add a new Website URL and Display name](images/websites-integration-2x.png)
+
+## What’s synced
+
+Publicly reachable web pages under each `https://` URL you connect:
+
+- **Automatic discovery:** Falconer discovers pages using `llms.txt` (following nested `llms.txt` indexes one level deep, up to `50` sub-indexes), Mintlify navigation, Sphinx `objects.inv` inventories, `robots.txt` sitemaps and `sitemap.xml`, or a link crawl when no index file exists or an index has fewer than `10` pages (fetching up to `100` pages to extract links, up to depth `3`).
+- **Subpath handling:** If you enter a subpath URL such as `https://example.com/docs/`, Falconer checks for `llms.txt`, `objects.inv`, and `sitemap.xml` in that directory before falling back to the site root. When falling back to a link crawl, Falconer restricts indexing to pages under that directory path.
+- **Agent readiness:** Connecting a website also runs an [AFDocs](https://afdocs.dev/) agent readiness check automatically.
+
+Website indexing is available on Falconer cloud deployments and is not available on single-tenant self-hosted deployments.
+
+## What you can do
+
+- Search and cite pages from connected websites alongside your internal docs, code, and issues.
+- Audit public documentation and marketing pages in [Knowledge Health](/knowledge-health/overview) to catch contradictions and stale claims against merged pull requests or internal specs.
+- Scope a search to one connected website by domain (`website:<domain>`).
+
+Copy and run any of these prompts in Falconer chat or Slack:
+
+```plaintext
+Compare our public pricing page on acme.com with our internal billing spec and list any discrepancies.
+```
+
+```plaintext
+Search website:docs.acme.com for rate limit headers and check whether they match our API router code.
+```
+
+```plaintext
+Exclude the Marketing site from Knowledge Health scans.
+```
+
+## Connect a website
+
+Connecting or removing websites requires organization owner permission. You can connect multiple domains or subdomains to the same organization (one site per hostname; connecting another URL on the same hostname replaces the existing entry).
+
+1. Go to **Integrations** from the bottom-left menu.
+2. Click **Connect** (or **Manage** if you already connected a site) on **Websites**.
+3. Enter the **Website URL** (for example, `https://docs.example.com`) and an optional **Display name** (for example, `Developer docs`).
+4. Click **Connect**.
+
+Falconer validates that the URL is publicly reachable, confirms that it has at least `3` discoverable pages with readable content, and begins indexing immediately.
+
+## Resync or remove a website
+
+Connected websites do not re-crawl on a background timer. Resync a site whenever you want Falconer to pick up recent changes:
+
+1. Go to **Integrations** and click **Manage** on **Websites**.
+2. Under **Connected sites**, click the **Resync** button next to a site to re-index its pages, or click the **Remove** (trash) button to delete that site and its indexed pages from Falconer.
+3. To remove all connected websites at once, open the menu on the **Websites** card and click **Disconnect**.
