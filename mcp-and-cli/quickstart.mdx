@@ -7,7 +7,7 @@ sidebar:
 
 Use this quickstart to prove that Falconer MCP is connected and working from your AI client.
 
-Falconer MCP gives ChatGPT, Claude, Codex, Cursor, and other compatible clients access to Falconer through an HTTP endpoint.
+Falconer MCP gives ChatGPT, Claude, Codex, Grok Build (formerly Cursor), and other compatible clients access to Falconer through an HTTP endpoint.
 
 ## Claude
 
@@ -37,17 +37,17 @@ Falconer is officially listed in the ChatGPT plugin directory, so you can instal
 
 Click **+** next to Falconer, then sign in to Falconer when ChatGPT asks for authorization.
 
-## Cursor
+## Grok Build (formerly Cursor)
 
-Falconer supports both Cursor surfaces: add Falconer to the Cursor app for editor workflows, or configure Cursor Agent for agent sessions.
+Cursor was renamed Grok Build in November 2026. The `.cursor` configuration folder and `cursor://` install link keep their existing names. Falconer supports both surfaces: add Falconer to the desktop app for editor workflows, or configure the cloud agent for remote sessions.
 
-**Cursor app**
+**Grok Build app (Cursor app)**
 
-[Add to Cursor app](cursor://anysphere.cursor-deeplink/mcp/install?name=Falconer&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vZmFsY29uZXIuY29tL2FwaS9tY3AifQ%3D%3D)
+[Add to Grok Build (Cursor)](cursor://anysphere.cursor-deeplink/mcp/install?name=Falconer&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vZmFsY29uZXIuY29tL2FwaS9tY3AifQ%3D%3D)
 
-This opens Cursor with Falconer's MCP configuration. Connect the Falconer server, then sign in to Falconer when Cursor asks for authorization.
+This opens Grok Build with Falconer’s MCP configuration. Connect the Falconer server, then sign in to Falconer when asked for authorization.
 
-For manual setup, create or update `.cursor/mcp.json` in your project:
+For manual setup, create or update `.cursor/mcp.json` in your project (or `~/.cursor/mcp.json` for all projects):
 
 ```json
 {
@@ -60,11 +60,11 @@ For manual setup, create or update `.cursor/mcp.json` in your project:
 }
 ```
 
-Open Cursor MCP settings and complete the Falconer OAuth flow if prompted.
+Open MCP settings in Grok Build and complete the Falconer OAuth flow if prompted.
 
-**Cursor Agent**
+**Grok Build Agent (Cursor Agent)**
 
-[Open Cursor Agent](https://cursor.com/agents)
+[Open Grok Build Agent](https://cursor.com/agents)
 
 Add a new MCP server named `Falconer`, use `https://falconer.com/api/mcp` as the server URL, then click **Login** to start the Falconer OAuth flow.
 
