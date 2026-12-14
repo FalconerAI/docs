@@ -13,7 +13,7 @@ Connect any public website, such as your developer documentation, help center, c
 
 Publicly reachable web pages under each `https://` URL you connect:
 
-- **Automatic discovery:** Falconer discovers pages using `llms.txt` (following nested `llms.txt` indexes one level deep, up to `50` sub-indexes), Mintlify navigation, Sphinx `objects.inv` inventories, `robots.txt` sitemaps and `sitemap.xml`, or a link crawl when no index file exists or an index has fewer than `10` pages (fetching up to `100` pages to extract links, up to depth `3`).
+- **Automatic discovery:** Falconer discovers pages using `llms.txt` (following nested `llms.txt` indexes one level deep, up to `50` sub-indexes), Mintlify navigation, Sphinx `objects.inv` inventories, `robots.txt` sitemaps and `sitemap.xml`, or a link crawl when no index file exists or an index has fewer than `10` pages (fetching up to `100` pages to extract links, up to depth `3`). A curated `llms.txt` that doesn’t list every page can also be topped up from the site’s sitemap when the sitemap covers substantially more of the same section, so connecting a curated `llms.txt` doesn’t necessarily limit indexing to just the pages it lists.
 - **Subpath handling:** If you enter a subpath URL such as `https://example.com/docs/`, Falconer checks for `llms.txt`, `objects.inv`, and `sitemap.xml` in that directory before falling back to the site root. When falling back to a link crawl, Falconer restricts indexing to pages under that directory path.
 - **Agent readiness:** Connecting a website also runs an [AFDocs](https://afdocs.dev/) agent readiness check automatically.
 
