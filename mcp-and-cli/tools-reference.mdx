@@ -153,6 +153,14 @@ To see how Knowledge Health is set up, including its schedule, which sources it 
 
 Start with `knowledge_health_get_summary`. Call `knowledge_health_list_findings` to get each finding’s `findingKey`, then pass that key to `knowledge_health_get_finding` or `knowledge_health_update_finding`. If Knowledge Health is not turned on for your organization, these tools say so instead of returning findings.
 
+## Knowledge guidance
+
+| Tool | What it does |
+| --- | --- |
+| `falconer_knowledge` | Lists Falconer product and document guidance topics, or reads one by topic ID. |
+
+Read `document-format` before creating or editing documents, and `document-components` plus the relevant component topics before authoring rich components. The same guidance is available as the `falconer-knowledge` resource template at `falconer://knowledge/{+topic}`.
+
 ## Permissions and media
 
 | Tool | What it does |
