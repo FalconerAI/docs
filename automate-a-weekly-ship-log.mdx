@@ -1,0 +1,82 @@
+---
+title: "Automate a weekly ship log"
+description: "Schedule a recurring workflow that pulls merged pull requests, completed issues, and Slack announcements every week, updates your ship log, and posts highlights to Slack."
+sidebar:
+  order: 9
+---
+
+Schedule a [recurring task](/use-cases/automate-workflows/schedule-recurring-falcon-tasks) in plain English to pull your team’s merged pull requests, completed tickets, and Slack announcements every week, update your ship log, and post the highlights to Slack automatically. Falcon compiles the prompt into a deterministic workflow that runs the queries and grouping as code, cutting token spend while keeping every entry cited.
+
+![Animated workflow run of Weekly ship log showing parallel Tool steps for GitHub PRs, Linear issues, and #ship-it posts, a Script step grouping items by theme, and an Agent step updating the Engineering Ship Log document and posting to #eng-updates](images/weekly-ship-log-workflow.gif)
+
+## Put your weekly ship log on autopilot
+
+<Steps>
+<Step title="Schedule the recurring ship log in chat">
+
+In [Falconer chat](https://falconer.com/home), type when the ship log should run, which sources to check (such as [GitHub](/integrations/github), [Linear](/integrations/linear), and a public [Slack](/integrations/slack) channel), and where to write the output. As you type a schedule, a **New recurring task** card previews the cadence and next run times in your timezone:
+
+- Click **Create task** on the card to schedule it immediately (the workflow compiles on the first run), or
+- Send the message in chat (or with `@Falcon` in Slack) so Falcon creates the task, compiles the workflow right away, and offers a dry run in the conversation.
+
+You can also click **+ New automation** under **Automations** in the **Sessions** sidebar (`/sessions`) to pick a schedule or event trigger in a form.
+
+![New recurring task confirmation card showing the Friday 4:00 PM schedule, next three run times, task summary, and Create task button](images/weekly-ship-log-schedule-card-2x.png)
+
+</Step>
+
+<Step title="Inspect and test the compiled workflow">
+
+Falcon creates a dedicated folder for the task in your private **Library → Recurring tasks** section containing its readable skill document, `workflow.json`, and any generated scripts.
+
+In the compiled workflow, fetching merged PRs, completed issues, and Slack posts since the last run (`{{lastRunAt}}`) run in parallel as deterministic **Tool** steps, and deduplicating and grouping them run as a **Script** step. Neither spends model tokens; only the final **Agent** step calls a model to write the themed summary, append the dated section to your ship log document, and post to Slack.
+
+Click any step card in the workflow diagram to inspect its inputs, output, or script, or ask Falcon to run a dry run in chat (which replays read-only steps and runs scripts without modifying your docs or posting to Slack). For the first few scheduled runs, Falcon validates the compiled workflow alongside an agent run before the workflow takes over on its own, and automatically retries, rescues, and repairs any step if a source format changes.
+
+![Step inspector for Deduplicate & group by theme showing the zero-token Python script on the left, structured output.json on the right, and the Re-run from this step button](images/weekly-ship-log-step-inspector-v2-2x.png)
+
+</Step>
+
+<Step title="Review each run or refine the instructions">
+
+When the schedule fires, Falcon executes the workflow in the background, appends the dated entry with clickable PR, issue, and Slack chips to your ship log document, posts highlights to Slack if configured, and sends you a notification.
+
+Open **Automations** in the **Sessions** sidebar (`/sessions`) at any time to inspect each step that ran, click a step and select **Re-run from this step**, change or pause the schedule, or open the instructions document in **Library → Recurring tasks**. Edit that document in plain English (or ask Falcon in chat to update it) and Falcon automatically recompiles the workflow for future runs.
+
+![The Engineering Ship Log document with a newly appended Week of Dec 11 section containing GitHub, Linear, and Slack reference chips alongside the matching #eng-updates Slack summary](images/weekly-ship-log-doc-and-slack-v2-2x.png)
+
+</Step>
+
+</Steps>
+
+## Prompts to try
+
+Copy and run any of these prompts in [Falconer chat](https://falconer.com/home) or in Slack with `@Falcon`.
+
+**Automate a team ship log and post to Slack**
+
+```plaintext
+Every Friday at 4pm, summarize merged GitHub PRs, completed Linear issues, and #<ship-channel> posts since the last run. Append a dated entry to <Ship Log doc> and post highlights to #<updates-channel>.
+```
+
+**Keep a personal weekly ship log**
+
+```plaintext
+Every Friday at 3pm, summarize the GitHub PRs I merged, Linear issues I completed, and Falconer docs I edited since the last run, and prepend a dated entry to my private <Weekly Ship Log> doc.
+```
+
+**Preview or update your recurring ship log**
+
+```plaintext
+Run a dry run of my <Weekly ship log> automation.
+```
+
+```plaintext
+Update my <Weekly ship log> automation to also include changes from <source or folder>.
+```
+
+## Next steps
+
+- [Schedule recurring Falcon tasks](/use-cases/automate-workflows/schedule-recurring-falcon-tasks) to manage schedules, timezones, and task limits.
+- [Create skill docs](/use-cases/skill-docs/create-skill-docs) and [Activate, import and export skills](/use-cases/skill-docs/activate-import-and-export-skills) to customize the task's skill document in **Library → Recurring tasks** or attach companion scripts and templates.
+- [Share skills and custom instructions across the team](/use-cases/skill-docs/share-skills-and-custom-instructions-across-the-team) to share the workflow with teammates or set formatting rules on your ship log document.
