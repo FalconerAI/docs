@@ -1,0 +1,67 @@
+---
+title: "Deflect engineering support tickets"
+description: "Give support and operations teams cited, code-verified answers in Slack so they can resolve technical tickets without escalating to engineering."
+sidebar:
+  order: 5
+---
+
+Use [Falcon in Slack](/ask/ask-questions-in-slack) to answer customer questions with citations from your live codebase, pull requests, and runbooks before they become engineering escalations.
+
+![A Slack thread in your support channel where a support rep asks Falcon to review Zendesk ticket #4812 and suggest an answer, Falcon replies with a code-cited explanation and a suggested customer response, and the rep closes the ticket without escalating to engineering](images/deflect-support-ticket-slack-2x-2.png)
+
+## Answer technical escalations without paging an engineer
+
+Before you start, connect [Slack](/integrations/slack), your codebase ([GitHub](/integrations/github) or [Bitbucket](/integrations/bitbucket)), your internal docs ([Notion](/integrations/notion), [Confluence](/integrations/confluence), [Google Drive](/integrations/google-drive), or Falconer Spaces), and your published help center articles ([Zendesk](/integrations/zendesk) or [Intercom](/integrations/intercom)) in **Settings → Integrations**.
+
+<Steps>
+<Step title="Ask @Falcon in your support channel">
+
+Invite `@Falcon` to your support channel and mention it with the customer’s question, error message, or screenshot before opening an engineering ticket. Falcon traces the behavior through your live code, recent pull requests, and indexed docs, then replies in the thread with a root-cause explanation and a draft response for the customer.
+
+</Step>
+
+<Step title="Verify the code, PR, and runbook citations">
+
+Click the numbered source links (`path:line` in code, merged pull requests, and internal runbooks) at the bottom of Falcon's reply to confirm the behavior before sending the response to the customer.
+
+![Close-up of Falcon's Slack reply showing the suggested customer response and numbered source links to the code file, pull request, and runbook](images/deflect-support-citations-zoom-2x.png)
+
+</Step>
+
+<Step title="Turn answers into docs or automatic replies">
+
+When a thread uncovers an undocumented scenario, ask `@Falcon` in the thread to [update the runbook](/update/update-docs-from-slack) so the next ticket resolves itself.   
+  
+To answer escalations automatically, set `your support channel` as a Slack Q&A channel, or create an automation in [Falconer chat](https://falconer.com/home) triggered by new messages in `your support channel`, [Zendesk tickets](/integrations/zendesk), or [Intercom conversations and tickets](/integrations/intercom) that investigates the issue across your codebase and posts a cited explanation and draft customer reply in Slack.
+
+</Step>
+
+</Steps>
+
+## Prompts to try
+
+Copy and run these prompts in Slack with `@Falcon` or in [Falconer chat](https://falconer.com/home).
+
+**Diagnose a ticket against the codebase**
+
+```plaintext
+@Falcon review Zendesk ticket #4812. Suggest an answer to the customer question.
+```
+
+**Update a runbook from a resolved thread**
+
+```plaintext
+@Falcon Add this resolution to our troubleshooting runbook.
+```
+
+**Auto-investigate new escalations (in Falconer chat)**
+
+```plaintext
+When a message is posted in #support-escalations, check our code and docs and reply in the thread with a cited answer.
+```
+
+## Next steps
+
+- [Ask questions in Slack](/ask/ask-questions-in-slack) to see how `@Falcon` searches code, docs, tasks, and public Slack channels.
+- [Capture decisions in Slack](/ask/capture-decisions-in-slack) to save answers from support threads into your team’s permanent knowledge base.
+- [Audit your docs for outdated content](/use-cases/keep-docs-up-to-date/audit-your-docs-for-outdated-content) to catch help center articles and runbooks that have drifted behind recent code changes.
