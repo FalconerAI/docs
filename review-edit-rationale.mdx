@@ -1,0 +1,63 @@
+---
+title: "Review edit rationale"
+description: "See why Falcon proposed each document edit, go to each inline diff, and accept or reject changes."
+sidebar:
+  order: 4
+---
+
+Every time Falcon proposes an edit to a document (from chat, [auto-update](/update/auto-update-docs), or [Knowledge Health](/use-cases/keep-docs-up-to-date/resolve-findings-with-the-agent)), it explains what changed and cites the pull request, code file, or thread behind each diff.
+
+![The Falconer editor showing inline diffs with a floating Accept and Reject popover on the left and the Falcon sidebar on the right listing each edit rationale and its source citations](images/edit-rationale-editor-2x.png)
+
+## Inspect the rationale and review each diff
+
+<Steps>
+<Step title="Read the itemized edit summary and source citations">
+
+In the **Falcon** sidebar, the **Edited document** card lists a one-line rationale for every change alongside Falcon’s explanation and links to the exact pull request, `path:line` in code, or Slack thread. Click any item in the **Edited document** list to scroll the editor directly to that diff.
+
+![The Falcon sidebar showing the Edited document card with clickable per-edit rationales, Accept all and Reject all buttons, and cited explanations](images/edit-rationale-sidebar-zoom-2x.png)
+
+</Step>
+
+<Step title="Step through inline diffs one by one or accept all">
+
+Click any highlighted addition or deletion in the document to open its inline popover with **Accept**, **Reject**, and the description of why that specific block changed.
+
+![An inline diff in the Falconer editor with its floating popover showing Accept, Reject, and the one-line rationale for the change](images/edit-rationale-popover-zoom-2x.png)
+
+Use the **▲** and **▼** arrows in the bottom **Review changes** bar to step from change to change (`1 of N`) and accept or reject each one individually, or click **Accept all** in the sidebar.
+
+</Step>
+
+<Step title="Review auto-update rationale in Slack">
+
+When a merged pull request triggers an [auto-update](/use-cases/keep-docs-up-to-date/auto-update-a-folder-or-space), Falcon posts the rationale and contributing PR links directly in Slack and your Falconer inbox. Click **Accept** or **Reject** from the notification, or click **Review** to open the inline diff in the editor.
+
+![Slack notification from Falcon showing the rationale and contributing pull requests for each updated document alongside Accept, Reject, and Review buttons](images/auto-update-notification-multi-v2-2.png)
+
+</Step>
+
+</Steps>
+
+## Prompts to try
+
+Copy and run any of these prompts in the **Falcon** sidebar on an open document, in [Falconer chat](https://falconer.com/home), or in Slack with `@Falcon`.
+
+**Update a doc from code or a PR**
+
+```plaintext
+Compare this doc against @<file-or-PR> and propose edits for anything that changed.
+```
+
+**Refine a proposed diff before accepting**
+
+```plaintext
+Keep the changes to <section>, but shorten the new paragraph to one sentence.
+```
+
+## Next steps
+
+- [Resolve findings with the agent](/use-cases/keep-docs-up-to-date/resolve-findings-with-the-agent) to assign Knowledge Health findings to Falcon and review the proposed fix.
+- [Auto-update a folder or Space](/use-cases/keep-docs-up-to-date/auto-update-a-folder-or-space) to receive explained doc updates automatically as pull requests merge.
+- [Set custom instructions for the agent](/set-up/set-custom-instructions) to give Falcon standing rules for tone, formatting, and terminology when proposing edits.
