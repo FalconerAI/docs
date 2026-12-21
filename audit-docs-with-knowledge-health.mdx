@@ -1,0 +1,86 @@
+---
+title: "Audit your docs for outdated content"
+description: "Point Falconer Knowledge Health at your existing docs and codebase to get an itemized list of stale, duplicate, and contradictory pages with ready-to-apply fixes."
+sidebar:
+  order: 1
+---
+
+Point [Knowledge Health](/knowledge-health/overview) at your existing docs and codebase to get an itemized list of every stale, duplicate, or contradictory page and the proposed fix for each one.
+
+![An open Critical contradiction finding in Knowledge Health showing the itemized findings list on the left and the finding drawer on the right with linked docs, conflicting claims, and Assign to Falcon](images/kh-finding-detail-v2-2x.png)
+
+## Run an audit, see what's wrong, apply the fixes
+
+<Steps>
+<Step title="Point Falconer at your existing docs and code">
+
+During sign-up (by choosing **Fix outdated docs**) or in **Settings → Integrations**, connect Falconer to where your docs and code already live:
+
+- **Public docs or help center:** Paste your site URL in [Websites](/integrations/websites).
+- **Internal docs:** Connect [Notion](/integrations/notion), [Confluence](/integrations/confluence), [Google Drive](/integrations/google-drive), [Slab](/integrations/slab), or a [GitHub](/integrations/github) docs folder.
+- **Codebase:** Connect [GitHub](/integrations/github) or [Bitbucket](/integrations/bitbucket) so Falconer can check doc claims against your code and merged pull requests.
+
+</Step>
+
+<Step title="Run the scan to get your itemized list">
+
+Select **Knowledge Health** in the left sidebar and click **Run now**.
+
+![The Knowledge Health page showing the Run now button, category cards, and a list of Critical and Low findings](images/kh-findings-combo-v2-2x.png)
+
+The scan flags stale pages, duplicate docs, contradictions, coverage gaps, and code drift ordered from **Critical** to **Low**.
+
+</Step>
+
+<Step title="Inspect the conflicting claims and evidence">
+
+Click a finding in the list to compare the conflicting claims side by side.
+
+Each quote links directly to its source doc or `path:line` in code.
+
+</Step>
+
+<Step title="Apply the fixes">
+
+Click **Assign to Falcon** in the finding drawer.
+
+![The bottom of the Knowledge Health finding drawer showing the Assign to Falcon button along with Resolve and Ignore](images/kh-assign-to-falcon-zoom-2x.png)
+
+Falcon reads the cited sources, explains what needs to change in the right sidebar, and proposes the exact diff.
+
+![The Knowledge Health page with the Webhooks API Reference finding open and the Falcon sidebar proposing an inline diff to export POST instead of GET with Reject and Accept buttons](images/kh-falcon-session-v3-2x.png)
+
+Review the inline diff in the sidebar and click **Accept** to update the page and resolve the finding. 
+
+</Step>
+
+</Steps>
+
+## Prompts to try
+
+Once your first Knowledge Health scan has findings, copy and run any of these prompts in [Falconer chat](https://falconer.com/home), in Slack with `@Falcon`, or in an [MCP client](/mcp-and-cli/quickstart) such as Claude Code, Grok Build, or Codex.
+
+**Fix every doc that drifted from the codebase**
+
+```plaintext
+Find every critical Knowledge Health finding where our docs disagree with the code and propose the fixes.
+```
+
+**Fix code-coupled docs from your editor (Claude Code, Grok Build, or Codex)**
+
+```plaintext
+Pull our open critical Knowledge Health findings, update the outdated docs to match the code, and mark them resolved.
+```
+
+**Clear out superseded and duplicate pages**
+
+```plaintext
+List our open duplicate and archive findings in Knowledge Health and merge or archive the outdated pages.
+```
+
+## Next steps
+
+- [Schedule scans](/knowledge-health/set-up/schedule-scans) to run Knowledge Health weekly, biweekly, or monthly.
+- [Resolve findings with the agent](/use-cases/keep-docs-up-to-date/resolve-findings-with-the-agent) to assign individual findings or resolve a batch in the background.
+- [Set Knowledge Health rules](/knowledge-health/set-up/set-knowledge-health-rules) to define which source wins a contradiction, adjust severity, or exclude historical docs such as postmortems.
+- [Export findings to coding agents and Linear](/knowledge-health/find-issues/export-findings-to-coding-agents-and-linear) to work through findings in Claude Code, Grok Build, Codex, or the [Falconer CLI](/mcp-and-cli/cli).
