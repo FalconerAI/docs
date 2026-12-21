@@ -1,0 +1,49 @@
+---
+title: "Resolve findings with the agent"
+description: "Assign any Knowledge Health finding to Falcon to verify the cited sources, draft the fix, and close the issue."
+sidebar:
+  order: 2
+---
+
+Assign any [Knowledge Health](/knowledge-health/overview) finding to Falcon to verify the cited sources, draft the fix across your docs, and close out the issue.
+
+![Animated walkthrough of clicking Assign to Falcon on a Knowledge Health contradiction finding, reviewing the proposed inline diff in the Falcon sidebar, and clicking Accept to resolve the finding](images/resolve-findings-flow-v2.gif)
+
+## Resolve a finding with Falcon
+
+<Steps>
+<Step title="Assign a finding to Falcon">
+
+Open any finding in **Knowledge Health** and click **Assign to Falcon** at the bottom of the finding drawer.
+
+![The bottom of the Knowledge Health finding drawer showing the Assign to Falcon button along with Resolve and Ignore](images/kh-assign-to-falcon-zoom-2x.png)
+
+Falcon pulls in the finding's conflicting claims, cited docs, code references, and any [custom instructions](/set-up/set-custom-instructions) on the Space, folder, or document.
+
+</Step>
+
+<Step title="Review the proposed diff">
+
+The **Falcon** sidebar opens on the right, checks the evidence against your live code and docs, and proposes an inline diff.
+
+![The Falcon sidebar proposing an inline diff on Webhooks API Reference with Reject and Accept buttons and a summary of why the change was made](images/kh-falcon-diff-zoom-2x.png)
+
+To adjust the fix or tell Falcon which source wins, reply directly in the sidebar.
+
+</Step>
+
+<Step title="Click Accept to update the doc and resolve">
+
+Click **Accept** on the diff card. Falcon applies the edit to your document and marks the finding **Resolved**.
+
+To clear a batch at once, select multiple findings in the list and click **Resolve selected**.
+
+</Step>
+
+</Steps>
+
+## Next steps
+
+- [Schedule scans](/knowledge-health/set-up/schedule-scans) to run Knowledge Health weekly, biweekly, or monthly so new drift surfaces on its own.
+- [Auto-update folders and Spaces](/update/auto-update-folders-and-spaces) so Falcon proposes doc updates automatically as pull requests merge and Slack discussions resolve.
+- [Set Knowledge Health rules](/knowledge-health/set-up/set-knowledge-health-rules) and [custom instructions](/set-up/set-custom-instructions) so Falcon already knows which source wins and how to style edits next time.
