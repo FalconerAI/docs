@@ -1,0 +1,81 @@
+---
+title: "Query docs, code, and databases together"
+description: "Ask one question across your documentation, codebase, and PostgreSQL or MySQL database to compare expected policy, code logic, and live production rows."
+sidebar:
+  order: 6
+---
+
+Connect a [PostgreSQL or MySQL database](/integrations/connect-a-database) alongside your repositories and documentation so Falcon can check what your docs promise, what your code actually runs, and what is sitting in your production tables in a single answer.
+
+![Falconer chat answering a question across documentation, code, and a PostgreSQL database in one response, showing the SQL query, live row counts, and citations to the code and policy doc](images/query-docs-code-db-chat-2x.png)
+
+## Spot mismatches across docs, code, and live data
+
+<Steps>
+<Step title="Expose the tables and columns Falcon can query">
+
+In **Settings → Integrations**, connect [PostgreSQL or MySQL](/integrations/connect-a-database) alongside your codebase ([GitHub](/integrations/github) or [Bitbucket](/integrations/bitbucket)) and documentation.
+
+- **Read-only with your own database user:** Choose **I'll give Falconer a restricted user (recommended)** to connect a user whose `SELECT` grants you manage in your database, then click **Save**.
+- **Read and optional write access managed in Falconer:** Choose **Let Falconer manage permissions for me** to create a restricted `falconer_agent` user. Select the tables and columns Falcon may **Read**, optionally select table columns it may **Write**, and click **Save and apply**.
+
+![Manage PostgreSQL dialog showing the Read and Write tabs and selected columns on public.announcements](images/database-field-selection.jpg)
+
+</Step>
+
+<Step title="Ask one question across docs, code, and live data">
+
+Ask a question in plain language in [Falconer chat](https://falconer.com/home), in Slack with `@Falcon`, or through an [MCP client](/mcp-and-cli/quickstart). You don't need to write SQL or know the table schema.
+
+Falcon searches your docs, reads the implementation in your codebase, and runs a read-only `SELECT` query against your exposed database columns in parallel.
+
+</Step>
+
+<Step title="Compare policy, code logic, and live rows">
+
+Falcon returns one answer that lines up all three sources and calls out where they disagree, such as a retry policy doc promising 5 retries while the worker code skips retries on expired TLS certificates and leaves 42 rows in `dead_letter`.
+
+Click the source chips at the bottom of the reply to open the cited document, jump to the exact `path:line` in GitHub or Bitbucket, or inspect the SQL query and returned rows.
+
+</Step>
+
+<Step title="Fix affected rows or update the doc in place">
+
+Once Falcon isolates the mismatch, follow up in the same conversation to resolve it:
+
+- **Update the documentation:** Ask Falcon to update the policy doc or runbook so it matches the code and schema.
+- **Run a targeted database write:** In Falconer chat or Slack, if you enabled writable columns under **Let Falconer manage permissions for me**, ask Falcon to `INSERT` or `UPDATE` the affected rows (`DELETE`, `TRUNCATE`, DDL, and `UPDATE` statements without a column-filtering `WHERE` clause are blocked). Unless you turned on auto-accept, Falcon pauses and shows the exact SQL statement in a confirmation card for you to click **Run** or **Cancel**.
+
+![Run this database write confirmation card showing the target PostgreSQL database, the exact UPDATE statement with a WHERE clause, and Cancel and Run buttons](images/query-docs-code-db-write-confirm-2x.png)
+
+</Step>
+
+</Steps>
+
+## Prompts to try
+
+Copy and run any of these prompts in [Falconer chat](https://falconer.com/home), in Slack with `@Falcon`, or in an [MCP client](/mcp-and-cli/quickstart).
+
+**Compare live database state against code and docs**
+
+```plaintext
+Check why [customer]'s webhooks are failing in the database and whether our retry code matches the docs.
+```
+
+**Spot drift between your database schema, code, and docs**
+
+```plaintext
+Compare our exposed database tables against our codebase and docs, and list any status values or limits that disagree.
+```
+
+**Propose a targeted database fix (in Falconer chat or Slack)**
+
+```plaintext
+Update [customer]'s failed jobs from today back to pending so they retry.
+```
+
+## Next steps
+
+- [Create skill docs](/use-cases/skill-docs/create-skill-docs) to save a repeatable database, code, and policy check that your team can run on demand.
+- [Schedule recurring Falcon tasks](/use-cases/automate-workflows/schedule-recurring-falcon-tasks) to run database and documentation checks on a daily or weekly schedule.
+- [Write a runbook](/use-cases/generate-documents/write-a-runbook) to turn a database and codebase investigation into a reusable runbook.
