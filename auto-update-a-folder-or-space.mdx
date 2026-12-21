@@ -1,0 +1,72 @@
+---
+title: "Auto-update a folder or Space"
+description: "Turn on auto-update once for a folder or Space so Falconer proposes or applies updates across every doc inside as pull requests merge."
+sidebar:
+  order: 3
+---
+
+Turn on [auto-update](/update/auto-update-folders-and-spaces) once for a folder or Space and Falconer keeps every document inside it current as pull requests merge.
+
+![Slack notification from Falcon showing multiple auto-updated documents and pending updates from merged pull requests with Accept, Reject, and Review buttons](images/auto-update-notification-multi-v2.png)
+
+## Turn on auto-update for a folder or Space
+
+<Steps>
+<Step title="Turn on auto-update and preview the scope">
+
+Open the folder or Space and toggle the banner at the top, or click **⋮ → Details** and turn on **Enabled** under **Auto-update**.
+
+![Auto-update banner at the top of the Engineering Space](images/auto-update-space-banner.png)
+
+Before anything changes, the confirmation dialog shows how many documents will turn on and how many people will be notified. Choose **Full self-driving** (applies updates directly) or **Review** (proposes drafts for approval), add reviewers if needed, and click **Confirm**.
+
+![Confirmation dialog when turning on auto-update for the Engineering Space in Review mode](images/auto-update-confirm-space-review.png)
+
+</Step>
+
+<Step title="Accept or review updates in Slack when PRs merge">
+
+Whenever a pull request merges in a connected repository, Falconer checks every document in the folder or Space against the diff and notifies document owners and reviewers in Slack and the Falconer inbox.
+
+In **Review** mode, click **Accept** or **Reject** directly in Slack, or click **Review** to step through the inline diff in the Falconer editor. In **Full self-driving** mode, Falconer applies the update immediately and sends a summary of what changed.
+
+</Step>
+
+<Step title="Track every update across the Space">
+
+On Spaces with a [public docs site](/public-docs/overview), open the **Auto-update history** tab on the [Space dashboard](/public-docs/docs-site-dashboard) to see a live log of setting changes, applied updates, and proposed drafts across every document in the Space. For internal Spaces and folders, query the history from [Falcon, MCP, the API, or the CLI](/update/auto-update-folders-and-spaces#use-auto-update-from-mcp-the-api-and-the-cli).
+
+![Auto-update history on a Space showing settings changes and updates by Dave Nunez, Maya Lin, and Sarah Chen](images/auto-update-space-history-named.png)
+
+</Step>
+
+</Steps>
+
+## Prompts to try
+
+Copy and run any of these prompts in [Falconer chat](https://falconer.com/home), in Slack with `@Falcon`, or in an [MCP client](/mcp-and-cli/quickstart) such as Claude Code, Grok Build, or Codex.
+
+**Turn on auto-update for a Space in Review mode**
+
+```plaintext
+Turn on auto-update in Review mode for the Engineering Space and show me how many documents it covers.
+```
+
+**Turn on auto-update for all new documents in your organization**
+
+```plaintext
+Enable auto-update in Review mode by default for all new documents created in our organization.
+```
+
+**Check recent auto-update activity on a Space**
+
+```plaintext
+List the documents in the Engineering Space that Falconer auto-updated or proposed drafts for this week.
+```
+
+## Next steps
+
+- [Auto-update folders and Spaces](/update/auto-update-folders-and-spaces) for inheritance rules, organization-wide defaults, reviewer settings, and CLI or MCP commands.
+- [Automatically update documents](/update/auto-update-docs) to see how Falconer matches merged pull requests to docs and how inline diff review works in the editor.
+- [Set custom instructions for the agent](/set-up/set-custom-instructions) to give Falcon rules for tone, formatting, and terminology when updating docs in a folder or Space.
+- [Use the docs site dashboard](/public-docs/docs-site-dashboard) to monitor auto-update history alongside broken links, builds, and reader or agent feedback.
