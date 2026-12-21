@@ -1,0 +1,109 @@
+---
+title: "Build your own sales engineer"
+description: "Prep for prospect calls, answer technical and security questions from your codebase, generate tailored decks, and sync deal updates back to your CRM."
+sidebar:
+  order: 8
+---
+
+Connect your codebase and security docs alongside [Granola](/integrations/granola), [Gmail](/integrations/gmail), [Google Calendar](/integrations/google-calendar), and [Attio](/integrations/attio) so any account executive can prep for prospect calls, answer deep technical and security questions from live code, generate tailored decks, and update the CRM without waiting on an engineer.
+
+![Falconer chat preparing an account executive for an architecture call by pulling Granola notes and Attio deal context, answering a VPC egress question from Terraform code, and generating a 5-slide PowerPoint deck](images/sales-engineer-prep-chat-2x.png)
+
+## Prep for calls, answer technical questions, and update your CRM
+
+<Steps>
+<Step title="Connect your codebase, security docs, and sales stack">
+
+In **Settings → Integrations**, connect your **Organization** sources: your codebase ([GitHub](/integrations/github) or [Bitbucket](/integrations/bitbucket)), your internal engineering and security docs, and [Attio](/integrations/attio) for two-way synced deal tables.
+
+On the **Personal** tab, connect [Granola](/integrations/granola), [Gmail](/integrations/gmail), [Google Calendar](/integrations/google-calendar), and the **Attio** MCP preset (`https://mcp.attio.com/mcp`, by clicking **+** under **MCP clients**) so Falcon can check your schedule, read call transcripts and email threads, and query or update Attio records in chat.
+
+> [!NOTE]
+>
+> Personal connections (Gmail, Google Calendar, and personal MCP servers) run in [Falconer web chat](https://falconer.com/home) and Slack direct messages with `@Falcon`, not in public Slack channels.
+
+</Step>
+
+<Step title="Prep for an upcoming call and build a custom deck in one prompt">
+
+Before a call on your calendar, ask Falcon to pull the account's context, answer open technical blockers from your codebase, and build a deck. In one response, Falcon:
+
+1. Summarizes the last [Granola](/integrations/granola) call, recent [Gmail](/integrations/gmail) threads, and the live deal stage, value, and stakeholders from [Attio](/integrations/attio).
+2. Answers open technical questions from your codebase and security docs, citing the exact files and lines (`path:line`).
+3. Generates a downloadable PowerPoint deck (`.pptx`) tailored to the prospect's architecture and security questions, with a **Save to library** button.
+
+To run the same prep flow before every call without retyping the prompt, save your checklist as an automatic [team skill](/use-cases/skill-docs/share-skills-and-custom-instructions-across-the-team).
+
+</Step>
+
+<Step title="Answer technical and security questions live with code citations">
+
+When a prospect or CISO sends a security questionnaire or asks about API limits, VPC egress, encryption, or deployment architecture during a call, ask Falcon in [Falconer chat](https://falconer.com/home) or Slack.
+
+Falcon traces the behavior through your live repositories (such as Terraform, Pulumi, or application code) and SOC 2 docs, then returns an answer with clickable citations to the exact `path:line` and policy pages so you can verify and send it without waiting on an engineer.
+
+![A Slack thread in #enterprise-deals where an account executive asks Falcon a live CISO question about static VPC egress IPs and KMS key rotation, Falcon replies with code-cited Terraform and SOC 2 answers plus a ready-to-paste CISO response, and the AE resolves the question on the call](images/sales-engineer-live-security-slack-2x.png)
+
+</Step>
+
+<Step title="Draft the follow-up email and write deal updates back to Attio">
+
+![A Slack thread in #enterprise-deals where an account executive asks Falcon a live CISO question about static VPC egress IPs and KMS key rotation, Falcon replies with code-cited Terraform and SOC 2 answers plus a ready-to-paste CISO response, and the AE resolves the question on the call](images/sales-engineer-live-security-slack-v2-2x.png)
+
+<Steps>
+<Step title="Draft the follow-up email and write deal updates back to Attio">
+
+Right after the call, ask Falcon to summarize the Granola transcript, draft the follow-up email with the technical details you covered, and update the deal in Attio. Falcon shows an editable email draft card that you can send through Gmail or open in your mail app, and logs the stage change and call notes in Attio.
+
+![Falconer chat summarizing a Granola call, generating an editable follow-up email draft with Send in Gmail, and updating the Acme Corp Enterprise deal stage to Security Review through Attio MCP](images/sales-engineer-followup-crm-v2-2x.png)
+
+</Step>
+
+</Steps>
+
+![Falconer chat summarizing a Granola call, generating an editable follow-up email draft with Send in Gmail, and updating the Acme Corp Enterprise deal stage to Security Review through Attio MCP](images/sales-engineer-followup-crm-2x.png)
+
+You can update your deals in two ways:
+
+- **In chat through Attio MCP:** Ask Falcon to move the deal stage, update close dates, or log call notes in Attio.
+- **In a two-way synced Falconer table:** Open a document with an [Attio-synced table](/integrations/attio) (`attio_deals`, `attio_companies`, or `attio_list_entries`) and edit **Stage**, **Value**, **Owner**, or **Close date** directly in the table cells to write the change straight back to Attio.
+
+![A Falconer document table synced with Attio deals showing Deal and Company chips alongside Stage, Value, Owner, and Close date columns with two-way write-back](images/attio-integration-2x.png)
+
+</Step>
+
+</Steps>
+
+## Prompts to try
+
+Copy and run any of these prompts in [Falconer chat](https://falconer.com/home) or in a Slack DM with `@Falcon`.
+
+**Prep for an upcoming prospect call and build a deck**
+
+```plaintext
+Prep me for my next call with <Company>: summarize our last Granola call and Attio deal, answer their <technical question> from our code, and build a 5-slide deck.
+```
+
+**Answer a prospect’s security or technical questions with citations**
+
+```plaintext
+Answer these questions from <Company> using our codebase and security docs, and cite the exact files and policies: <paste questions>
+```
+
+**Summarize a call, draft the follow-up email, and update Attio**
+
+```plaintext
+Summarize today's Granola call with <Company>, draft a follow-up email to <Name>, and move the deal in Attio to <Stage>.
+```
+
+**Build a two-way synced deal table in a Falconer doc**
+
+```plaintext
+Create a table synced to Attio deals owned by me where Stage is not Closed Lost, showing Company, Stage, Value, and Close date.
+```
+
+## Next steps
+
+- [Share skills and custom instructions across the team](/use-cases/skill-docs/share-skills-and-custom-instructions-across-the-team) to turn your call-prep checklist, deck template, or security questionnaire workflow into an automatic team skill.
+- [Schedule recurring Falcon tasks](/use-cases/automate-workflows/schedule-recurring-falcon-tasks) to send yourself a daily morning brief for the prospect calls on your calendar or trigger post-call follow-ups automatically.
+- [Create architecture overviews](/use-cases/generate-documents/create-architecture-overviews) to generate diagrams and technical explainers from your codebase that you can share with prospects during evaluations.
