@@ -1,0 +1,87 @@
+---
+title: "Share skills and custom instructions across the team"
+description: "Teach Falcon a repeatable workflow or standing rule once so every teammate and connected coding agent gets the same behavior automatically."
+sidebar:
+  order: 7
+---
+
+Teach Falcon a repeatable workflow with a [skill doc](/use-cases/skill-docs/create-skill-docs) or set standing rules with [custom instructions](/set-up/set-custom-instructions) once, and every teammate and connected coding agent gets the same behavior automatically.
+
+![Animated walkthrough of Falconer chat automatically loading a shared postmortem skill and applying inherited folder custom instructions when a teammate asks for a postmortem in plain English](images/share-skills-auto-load.gif)
+
+## Teach Falcon once so the whole team benefits
+
+<Steps>
+<Step title="Save a repeatable workflow as a shared skill">
+
+Ask Falcon in chat or Slack (`@Falcon remember this as a skill for the Engineering team...`) to capture a procedure as a skill, or open any Falconer document, click **⋮ → Details → Properties**, and set **Type** to **Skill**.
+
+![A Slack thread in #incident-postmortems where an engineer asks @Falcon to remember a postmortem procedure as a skill for the Engineering team and Falcon creates the Draft customer postmortem skill set to Automatic](images/slack-remember-team-skill-2x.png)
+
+On **Skills** (`/skills`) or under **When to apply** in **Properties**, set activation to **Automatic** so Falcon loads the skill whenever a teammate’s request matches its description (making an organization-wide skill **Automatic** requires an organization owner), or **In specific places** to run it automatically in selected Slack channels and published docs sites. 
+
+You can also attach companion scripts, templates, and reference files under **Assets** at the bottom of the skill document, or click **Import skill** on **Skills** (`/skills`) to import an Agent Skills package from a ZIP, GitHub, or URL.
+
+![The Agent skills page showing In specific places and Automatic activation modes alongside attached scripts and reference files](images/skill-activation-and-assets-2x.png)
+
+</Step>
+
+<Step title="Set standing rules on your organization, Space, folder, or document">
+
+For rules that should govern every answer or document edit, add [custom instructions](/set-up/set-custom-instructions) (up to 2,000 characters per level):
+
+- **Organization:** Under **Settings → Organization settings → Agent settings** (organization owners only). Governs every search, answer, and document write across the workspace, and lists every Space, folder, and document override in one place.
+- **Space, folder, or document:** Under **⋮ → Details → Agent** on any Space (organization owners who can edit the Space), folder, or document in company navigation. Every document inside inherits the organization, Space, folder, and parent-document rules from the top down; documents only in **Private** get the organization rules only.
+
+![Agent settings showing organization custom instructions on the left, how rules combine from organization down to document, and the list of Space, folder, and document rule overrides on the right](images/custom-instructions-cascade-2x.png)
+
+</Step>
+
+<Step title="Trigger skills and enforce rules in plain English">
+
+Teammates do not need to memorize slash commands or paste style prompts. When someone asks a plain-English request in [Falconer chat](https://falconer.com/home) or Slack (such as `"Draft a <doc-type> for <topic> in the <Folder> folder"`):
+
+- **In chat and Slack:** Falcon loads the matching **Automatic** or **In specific places** skill on its own (or you can pick any skill from **/** or **+ → Skills**), loads your destination folder’s inherited custom instructions, and shows active badges for each rule and skill it applied in the response.
+- **In background updates and audits:** [Auto-updates](/use-cases/keep-docs-up-to-date/auto-update-a-folder-or-space) and [Knowledge Health fixes](/use-cases/keep-docs-up-to-date/resolve-findings-with-the-agent) check every document’s inherited rules and drop or hold any edit that violates them.
+- **In coding agents and scripts:** [MCP clients](/mcp-and-cli/quickstart) such as Claude Code, Grok Build, and Codex can load shared team skills directly and receive each document’s `customInstructions` and `rulesHash` on every read. Writes without the current `customInstructionsHash` are rejected (`412 custom_instructions_required`) until the agent checks its edit against your rules.
+
+![Claude Code connected to Falconer MCP automatically loading the Draft customer postmortem skill and the Incident Postmortems folder customInstructions hash before saving a compliant postmortem back to Falconer](images/mcp-skill-and-rules-enforced-2x.png)
+
+</Step>
+
+</Steps>
+
+## Prompts to try
+
+Copy and run any of these prompts in [Falconer chat](https://falconer.com/home) or in Slack with `@Falcon`.
+
+**Turn a repeatable workflow into a shared team skill**
+
+```plaintext
+Remember this as a skill for the <Team> team: when <doing task>, check <sources> and format the output with <sections>.
+```
+
+**Set custom instructions on a Space or folder**
+
+```plaintext
+Set custom instructions on the <Space or folder>: "<rule 1>, and <rule 2>."
+```
+
+**Trigger the shared skill and folder rules in plain English**
+
+```plaintext
+Draft a <doc-type> for <topic> in the <Folder> folder.
+```
+
+**Activate a skill in specific Slack channels and a docs site**
+
+```plaintext
+Set the "<Skill name>" skill to activate in #<channel> and on the <Docs site>.
+```
+
+## Next steps
+
+- [Activate, import and export skills](/use-cases/skill-docs/activate-import-and-export-skills) to attach companion scripts and reference files, declare package dependencies, or import skills from GitHub.
+- [Set custom instructions for the agent](/set-up/set-custom-instructions) to review all Space, folder, and document overrides from one place and enforce rules across MCP, the API, and the CLI.
+- [Auto-update a folder or Space](/use-cases/keep-docs-up-to-date/auto-update-a-folder-or-space) so Falcon proposes or applies PR-driven doc updates that follow your folder and Space rules.
+- [Schedule recurring Falcon tasks](/use-cases/automate-workflows/schedule-recurring-falcon-tasks) to run repeatable team workflows on a schedule or when events happen in Slack, Linear, or GitHub.
