@@ -1,0 +1,68 @@
+---
+title: Security and data handling
+description: How Falconer handles model provider data retention, encrypts data and credentials, and enforces access checks across documents, chat, and integrations.
+sidebar:
+  order: 10
+---
+
+# Security and data handling
+
+Falconer is SOC 2 Type II certified and built so your organization’s code, documents, and conversations stay isolated, encrypted, and scoped to each user’s permissions. You can inspect Falconer’s live compliance status, subprocessor list, and audit reports at [trust.falconer.com](https://trust.falconer.com).
+
+## Retention with model providers
+
+Falconer never trains foundation models and never uses your organization’s content to train or improve external models. How inference requests are retained depends on how the model is called:
+
+| Routing path | How it works | Retention and training |
+| --- | --- | --- |
+| **Falconer platform keys** | Default model calls billed through Falconer credits across Amazon Bedrock, Google Cloud Vertex AI, Anthropic, OpenAI, Fireworks, and OpenRouter. | Configured for zero data retention (ZDR) or no-storage modes across supported providers. No customer prompts or outputs are used for model training. |
+| [**Bring your own key (BYOK)**](/set-up/bring-your-own-key) | Your organization supplies its own API key, service account, or OpenAI-compatible endpoint for Anthropic, OpenAI, Fireworks, or Vertex AI. | Requests run directly under your provider account and follow the data retention, logging, and ZDR policies configured in your provider organization. |
+| [**Connected ChatGPT account**](/mcp-and-cli/connect-chatgpt) | Individual users connect their personal or workspace ChatGPT subscription. | Falconer disables response storage on every request, while data retention and training controls follow the user's own ChatGPT plan settings. |
+
+### What reaches model and embedding providers
+
+- **During indexing:** Falconer sends document and code chunks to the embedding provider to build the vector index, and to a model provider to generate passage summaries and search questions.
+- **During search and chat:** When you ask a question or run a task, Falconer embeds the search query and sends your prompt, the conversation context, and the retrieved passages to the selected language model.
+- **Application logs:** Falconer’s internal observability logs record tool names, identifiers, and payload sizes, not raw document text, prompts, or assistant replies.
+
+## Data storage and retention in Falconer
+
+- **Active workspace data:** Ingested documents, parsed code symbols, pull request metadata, and Git repository clones are retained while the source is connected so Falcon can search and answer questions without re-cloning. Disconnecting a source or removing a repository deletes its indexed content and repository clone.
+- **Slack conversations:** Falconer does not ingest your Slack workspace automatically. In public channels you add, Falcon captures only threads where someone triggers it (for example, asking `@Falcon` to save a decision or update a document). Personal Slack connections search messages live on demand using the requesting user’s OAuth token.
+- **Backups and logs:** Databases and persistent disks are backed up daily with automated snapshot retention, and security and access audit logs are retained for 365 days.
+- **Account deletion:** You retain ownership of your content at all times. You can export your documents at any time, and upon contract termination or verified written request, Falconer deletes customer accounts, ingested data, and stored OAuth tokens in accordance with your agreement.
+
+## Encryption
+
+Falconer encrypts customer content and credentials in transit and at rest across every deployment model:
+
+- **In transit:** All external traffic is served over HTTPS using TLS 1.2+ and HSTS with a one-year `max-age`, with post-quantum hybrid key exchange supported at the edge. Internal connections to databases, caches, search indexes, and object storage are encrypted with TLS.
+- **At rest:** Databases (PostgreSQL), search indexes (OpenSearch), caches (Redis), persistent volumes (EBS and EFS), and object storage (S3) are encrypted at rest with AES-256 using AWS KMS keys.
+- **Customer API keys and OAuth tokens:**
+  - [BYOK model provider keys](/set-up/bring-your-own-key) are encrypted at rest with AES-256. Keys are masked in the UI after creation and cannot be viewed again.
+  - Third-party integration OAuth access and refresh tokens are encrypted at rest with versioned keys.
+  - On self-hosted deployments that use Falconer’s OAuth connection broker for Notion or Linear, the broker authenticates the deployment with a hashed API key (`SHA-256`) and seals OAuth state and refresh tokens with `AES-256-GCM` so the broker never stores your tokens.
+
+## Access checks and isolation
+
+Falconer enforces defense-in-depth access checks across tenant boundaries, documents, agent tools, and integrations:
+
+### Tenant isolation
+
+- **Multi-tenant SaaS:** Every database row, search document, graph node, and storage path is scoped to an organization ID. Authenticated API requests and background jobs verify live organization membership on every request.
+- **Managed single tenant and self-hosted:** Compute, network, and storage resources run in a dedicated VPC or in [your own cloud account](/set-up/deploy-falconer-on-prem), physically isolated from other organizations.
+
+### Document, folder, and Space permissions
+
+- **Four permission levels:** Access is evaluated across **No access**, **Can view**, **Can comment**, and **Can edit** for individuals, groups, the organization, and shared links. See [Plan doc access](/use-cases/manage-permissions/plan-doc-access).
+- **Verified on every read and write:** Every web, API, agent, and live editing request verifies your effective permission before reading or modifying a document, and open editing sessions are re-verified continuously.
+- **Inherited and custom permissions:** Moving or archiving a document preserves its access boundary and checks edit permissions on both the parent container and child items.
+- **Public link safeguards:** Enabling **Anyone with the link** requires explicit confirmation, logs an audit event, and supports optional [password protection](/use-cases/manage-permissions/share-a-doc#change-general-access).
+
+### Permission-aware agent retrieval
+
+Falcon, Knowledge Health, and the [Falconer MCP server](/mcp-and-cli/connect) enforce the same access checks as the web app:
+
+- **Search and citations:** Queries filter out any Falconer document or private source the requesting user cannot view. In Slack, Falcon resolves citations only to documents the asking user has permission to read and requires confirmed organization membership before answering.
+- **Source-level permissions:** Personal connections (such as personal Slack or Google Drive OAuth) query or ingest content using the permissions of the connected user.
+- **Read-only by default:** Integrations read from your connected tools by default and write back only when you trigger an explicit action, such as pushing a [two-way sync](/two-way-sync/overview) branch, filing a Linear issue, or approving an [agent settings change](/set-up/manage-settings-through-the-agent).
