@@ -1,0 +1,30 @@
+# Run parallel subtasks
+
+When a request spans several independent topics, competitors, repositories, or table rows, Falcon can spawn up to **8 parallel subtasks** in a single step (and run up to 8 active subtasks at once per conversation, each with a 25-minute runtime limit). Each subtask runs as its own sub-agent with the full tool set and displays a short status chip next to the chat composer while it works.
+
+## How to fan out and steer subtasks
+
+1. Ask Falcon to research multiple items, audit a list of pages, or run per-item checks in parallel. When referencing Falconer docs for subtasks to read, tag them with `@` so each subtask starts with the document loaded.
+2. Watch the subtask chips next to the composer as they run. You can keep talking to Falcon in the main conversation while subtasks work, or leave the tab and let them finish in the background.
+3. To redirect a running subtask without restarting it, send a follow-up message in chat (for example, `For the Stripe subtask, focus only on webhook retries`). Falcon forwards your steer to that subtask at its next step.
+4. When the subtasks finish, Falcon collects their reports and synthesizes the final answer or document update.
+
+## Prompts to try
+
+**Run parallel research across multiple areas**
+
+```plaintext
+Spawn subtasks to audit our auth, billing, and webhooks docs against the codebase, then summarize mismatches in a table.
+```
+
+**Steer a running subtask mid-run**
+
+```plaintext
+In the billing subtask, only check /api/v2 routes.
+```
+
+**Follow up on one completed subtask**
+
+```plaintext
+Resume the webhooks subtask and draft the missing retry section in @Webhooks Guide.
+```
