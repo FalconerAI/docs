@@ -1,0 +1,32 @@
+# Edit documents from home chat
+
+Update one or more Falconer documents directly from [Falconer chat](https://falconer.com/home) without opening each page in the editor first. Falcon finds the target documents by search or `@` mention, snapshots a numbered revision (`v1`, `v2`, and so on) so you can roll back at any time, and writes the changes.
+
+## How to edit documents from home chat
+
+1. Open [Falconer chat](https://falconer.com/home).
+2. Name the document you want to change, or type `@` to tag one or more documents directly.
+3. Describe the text, section, table, or title change to make. To apply edits immediately without a review step, open the composer menu and turn on **Auto-accept edits** first.
+4. Click the document chip in Falcon’s reply to open the document and click **Accept** on the proposed inline diffs (title and description updates apply immediately).
+
+## Prompts to try
+
+**Update a single document and its title**
+
+```plaintext
+In @Onboarding Guide, replace Alex Kim with Jordan Lee in the title and checklist.
+```
+
+**Update a structured table from home chat**
+
+```plaintext
+In @Launch Tracker, set the API migration row status to Done.
+```
+
+**Apply the same edit across multiple documents**
+
+```plaintext
+Find all deployment runbooks that mention Node 18 and update them to Node 22.
+```
+
+See [Write a doc](/write/write-a-doc), [Edit a doc with inline AI](/update/edit-a-doc-with-inline-ai), and [Update docs from Slack](/update/update-docs-from-slack) for other ways to edit.
