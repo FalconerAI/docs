@@ -1,0 +1,236 @@
+---
+title: Set up an agent with Falconer
+description: One-page setup guide for AI agents and developers to connect Falconer MCP, the CLI, or the REST API, filter searches by last-modified date, follow custom instructions with rulesHash, and use or import skill packages.
+sidebar:
+  order: 8
+---
+
+# Set up an agent with Falconer
+
+Use this page as a single setup reference an AI coding agent, autonomous harness, or developer can read to connect to Falconer, search recent documents with date filters, follow organization and folder custom instructions, and read, author, or import skill packages.
+
+To bootstrap an agent right away, pass this prompt to Claude Code, Codex CLI, Grok Build (formerly Cursor), or another agent:
+
+```text
+Read https://falconer.com/docs/mcp-and-cli/set-up-an-agent.md and set yourself up with Falconer. List my Falconer organizations, load the document-format guidance, and check our recent docs and skills.
+```
+
+## 1. Connect your agent
+
+Choose the connection surface that matches how the agent runs:
+
+| Surface | Endpoint or package | Auth method | Access scope | Best for |
+| --- | --- | --- | --- | --- |
+| **Hosted MCP server** | `https://falconer.com/api/mcp` | Browser OAuth | Your Falconer user permissions (read and write) | Interactive agents in Claude, Claude Code, Codex CLI, and Grok Build (Cursor) |
+| **Local stdio MCP server** | `npx -y @falconer/mcp@latest` | OAuth or [organization bot token](/mcp-and-cli/organization-bots) in `~/.config/falconer/config.json` | User permissions (OAuth) or read-only company docs (bot token) | Unattended local agents, CI jobs, and sandboxes |
+| **Falconer CLI** | `npm install -g @falconer/cli` | `falconer oauth login` or `apiKey` in `~/.config/falconer/config.json` | User permissions or read-only bot token | Shell scripts, terminal agents, and CI pipelines |
+| **Public REST API** | `https://falconer.com/api/v1` ([OpenAPI spec](https://falconer.com/api/v1/openapi.json)) | `Authorization: Bearer <token>` and optional `x-organization-id` header | User API key or read-only bot token | Custom HTTP integrations and programmatic workflows |
+| **Public docs endpoints** | `<docs-site>/llms.txt`, `/llms-full.txt`, or `<page>.md` (`Accept: text/markdown`) | None (or site password) | Published public docs pages | Agents reading a published [Falconer docs site](/public-docs/agent-ready-docs) |
+
+<Tabs>
+
+<Tab title="Claude Code">
+
+Add the hosted HTTP MCP server:
+
+```bash
+claude mcp add --transport http --scope user --client-id falconer-claude-code --callback-port 49152 "falconer" "https://falconer.com/api/mcp"
+```
+
+Then run `/mcp` inside Claude Code to complete the browser OAuth flow.
+
+</Tab>
+
+<Tab title="Codex CLI">
+
+Add the hosted HTTP MCP server:
+
+```bash
+codex mcp add falconer --url "https://falconer.com/api/mcp" --oauth-client-id falconer-codex-cli --oauth-resource "https://falconer.com/api/mcp"
+```
+
+Verify the registration with `codex mcp list`.
+
+</Tab>
+
+<Tab title="Grok Build (Cursor)">
+
+Add `.cursor/mcp.json` in your repository (or `~/.cursor/mcp.json` globally):
+
+```json
+{
+  "mcpServers": {
+    "Falconer": {
+      "type": "http",
+      "url": "https://falconer.com/api/mcp"
+    }
+  }
+}
+```
+
+Open MCP settings in Grok Build and sign in when prompted. See [Connect MCP](/mcp-and-cli/connect) for one-click install links and [Connect ChatGPT](/mcp-and-cli/connect-chatgpt) for the ChatGPT plugin.
+
+</Tab>
+
+<Tab title="Unattended bot (stdio MCP and CLI)">
+
+1. In Falconer, go to **Settings → Organization → Bot API tokens** and create a token (`sk_falconer_...`). Bot tokens are read-only and can access company-visible documents.
+2. Write `~/.config/falconer/config.json`:
+
+```bash
+mkdir -p ~/.config/falconer
+chmod 700 ~/.config/falconer
+cat > ~/.config/falconer/config.json <<'JSON'
+{
+  "apiKey": "sk_falconer_REPLACE_WITH_YOUR_BOT_TOKEN"
+}
+JSON
+chmod 600 ~/.config/falconer/config.json
+```
+
+3. Add the stdio server to `.mcp.json` or `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "falconer": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@falconer/mcp@latest"]
+    }
+  }
+}
+```
+
+</Tab>
+
+</Tabs>
+
+### Select your organization and load format rules
+
+1. **Resolve the organization:** Call `list_organizations` (hosted MCP), `falconer oauth org list` and `falconer oauth org set <org-id-or-name>` (CLI and local stdio MCP), or `GET /api/v1/orgs` (REST API). If the account belongs to one organization, `organizationId` is optional. If it belongs to multiple organizations, pass the chosen `organizationId` (or `x-organization-id` header) on subsequent calls.
+2. **Load Falconer Markdown guidance before writing:** Call `falconer_knowledge` with `topic: "document-format"` (and `topic: "document-components"` when using callouts, tabs, steps, or tables) or read `falconer://knowledge/document-format` so edits preserve Falconer reference anchors (`<a href="..." data-id="...">`) and `<Table id="...">` blocks.
+
+## 2. Filter searches by last-modified date
+
+When an agent only needs documents changed since a release, sprint start, or incident, or wants to find stale pages not touched since a cutoff date, filter searches with `modifiedAfter` and `modifiedBefore`.
+
+- **Accepted formats:** An ISO date (`YYYY-MM-DD`, such as `2026-11-01`) or an ISO 8601 date-time with UTC offset (`2026-11-01T09:00:00Z`).
+- **Inclusive bounds:** A date-only `modifiedAfter` starts at `00:00:00Z` on that day; a date-only `modifiedBefore` includes the entire day through `23:59:59.999Z`.
+- **Validation:** `modifiedAfter` must not be later than `modifiedBefore`. Date filters apply to keyword and semantic searches, not direct `identifier` lookups.
+
+<Tabs>
+
+<Tab title="MCP">
+
+On the hosted MCP server (`https://falconer.com/api/mcp`), pass `modifiedAfter` and `modifiedBefore` to `document_search` (which searches Falconer and connected sources):
+
+```json
+{
+  "tool": "document_search",
+  "arguments": {
+    "keywordSearch": "deployment runbook",
+    "vectorSearch": "How do we roll back the ingest service?",
+    "modifiedAfter": "2026-11-01",
+    "modifiedBefore": "2026-12-22"
+  }
+}
+```
+
+On the local stdio MCP server (`@falconer/mcp`), pass `modifiedAfter` and `modifiedBefore` to `search`:
+
+```json
+{
+  "tool": "search",
+  "arguments": {
+    "keywords": "deployment runbook",
+    "semantic": "How do we roll back the ingest service?",
+    "modifiedAfter": "2026-11-01",
+    "modifiedBefore": "2026-12-22",
+    "limit": 10
+  }
+}
+```
+
+</Tab>
+
+<Tab title="CLI">
+
+Pass `--modified-after` and `--modified-before` to `falconer search`:
+
+```bash
+# Find docs updated since a release date
+falconer search "deployment" --modified-after 2026-11-01 --json
+
+# Find docs not modified since the start of the year
+falconer search --semantic "onboarding checklist" --modified-before 2026-01-01
+```
+
+</Tab>
+
+<Tab title="REST API">
+
+Pass `modifiedAfter` and `modifiedBefore` as query parameters on `GET /api/v1/docs/search`:
+
+```bash
+curl -G "https://falconer.com/api/v1/docs/search" \
+  -H "Authorization: Bearer $FALCONER_TOKEN" \
+  --data-urlencode "semantic=release checklist" \
+  --data-urlencode "modifiedAfter=2026-11-01" \
+  --data-urlencode "modifiedBefore=2026-12-22T23:59:59Z"
+```
+
+</Tab>
+
+</Tabs>
+
+When `read` (`GET /api/v1/docs/{id}` or `falconer read`) fetches a document, the response also includes short-lived download URLs for attached files, images, and videos so the agent can inspect visual assets alongside the Markdown text.
+
+## 3. Follow custom instructions on every write
+
+Organizations, Spaces, folders, and individual documents can define [custom instructions](/set-up/set-custom-instructions) that govern every document write. Falconer enforces these rules on MCP, the CLI, and the REST API using a `rulesHash` gate:
+
+1. **Read the rules before writing:**
+   - **Editing an existing document:** Call `read` (`GET /api/v1/docs/{id}` or `falconer read <id>`). When custom instructions apply, the response opens with a `customInstructions` block containing `rulesHash`, `precedence`, and the ordered list of `rules` (`org` → `space` → `folder` → `document`).
+   - **Creating a new document:** Call `get_folder` (`GET /api/v1/folders/{folderId}` or `falconer folder get <folder-id>`) on the target folder (or `read` on `parentDocumentId`) to get the `rulesHash` and rules that apply to new documents in that location.
+2. **Satisfy every rule:** Rules accumulate from organization down to document, and the most specific rule wins a conflict while organization rules always apply. If your planned write violates a rule and cannot be adjusted to satisfy it, stop and report which rule blocked the write.
+3. **Send `customInstructionsHash` on the write:**
+   - **MCP and REST API:** Pass `customInstructionsHash: "<rulesHash>"` on `create`, `replace_document_content`, `insert_document_content`, `delete_document_content`, `apply_document_edits`, `overwrite`, `edit`, `restore_document_revision`, `create_docs_view_page`, `create_file_view_page`, and `import_skill_package`.
+   - **CLI:** Pass `--custom-instructions-hash <rulesHash>` on `falconer create`, `edit`, `overwrite`, `content replace|insert|delete`, `revisions restore`, `docs-view create-page`, and `files create-page`.
+4. **Handle `412 custom_instructions_required`:** If you write without the current hash (or if rules changed since you read them), Falconer writes nothing and returns HTTP `412` with `code: "custom_instructions_required"`, the full `customInstructions` object, and the current `rulesHash`. Verify your content against the returned rules and retry with the new `rulesHash`.
+5. **Skip duplicate rule text on subsequent reads:** Documents governed by the same rules share the same `rulesHash`. Pass `customInstructionsHash` on later `read` or `get_folder` calls; while the hash matches, Falconer returns `unchanged: true` instead of repeating the rule text.
+
+```json
+{
+  "tool": "replace_document_content",
+  "arguments": {
+    "identifier": "zsbmgk652fhlfrfgwogqp9fy",
+    "old_string": "Node.js 20 or later",
+    "new_string": "Node.js 22 or later",
+    "customInstructionsHash": "a1b2c3d4"
+  }
+}
+```
+
+To inspect or update custom instructions directly, call `read_settings` and `edit_settings` with `scope` set to `"org"`, `"space"`, `"folder"`, or `"document"` and key `"customInstructions"`.
+
+## 4. Read, author, and import skills
+
+Falconer [skills](/use-cases/skill-docs/create-skill-docs) are reusable instruction packages stored as documents (`type: "skill"`) with YAML frontmatter (`name`, `description`, optional `dependencies`) and up to 500 companion files (`scripts/`, `assets/`, `references/`).
+
+External agents can read skills to follow team workflows, or author and import skill updates over MCP and the REST API. See [Activate, import and export skills](/use-cases/skill-docs/activate-import-and-export-skills) for full package limits and UI controls.
+
+| Task | MCP tool | REST API endpoint |
+| --- | --- | --- |
+| **Read skill instructions and file inventory** | `read` (returns Markdown, file inventory, and `packageHash`) | `GET /api/v1/docs/{id}` |
+| **Read one attached file** | `read_skill_resource` (`documentId`, `path`, `packageHash`) | `GET /api/v1/docs/{id}/skill-resources` |
+| **Download the full `.zip` package** | `download_skill_package` (`documentId`, `packageHash`) | `GET /api/v1/docs/{id}/skill-package/download` |
+| **Write, move, or delete a companion file** | `write_skill_file`, `move_skill_file`, `delete_skill_file`, `create_skill_folder` | `PUT` / `DELETE /api/v1/docs/{id}/skill-files`, `POST .../move`, `POST .../folders` |
+| **Import or update from a package** | `import_skill_package` (`uploadId`, `url`, or `repository` and `path`; optional `documentId`, `branch`, `dryRun`, `customInstructionsHash`) | `POST /api/v1/skills/import` (raw `application/zip` body, `uploadId`, `url`, or `repository` and `path`) |
+| **Configure skill activation** | `edit_settings` (`scope: "document"`, `type: "skill"`, `activation`, `contextKeys`, `description`) | `PATCH /api/v1/settings/document?id={id}` |
+
+### Live updates and safe file replacement
+
+- **Live updates:** Editing `SKILL.md` with document tools, calling `write_skill_file`, `move_skill_file`, `delete_skill_file`, or `create_skill_folder`, or running `import_skill_package` updates the skill immediately and returns the new `packageHash`.
+- **Safe file replacement:** When replacing an existing companion file with `write_skill_file`, pass its current `contentHash` as `expectedHash`. Omitting `expectedHash` only creates new files and returns `409` if the path already exists.
+- **Dry-run package updates:** When replacing an existing skill with `import_skill_package` or `POST /api/v1/skills/import`, pass `documentId` and `dryRun: true` (`dryRun=true` in the REST query string) to preview `instructionsChanged`, `added`, `changed`, and `removed` files before applying the update.
