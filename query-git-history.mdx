@@ -1,0 +1,29 @@
+# Query git history
+
+Ask Falcon who wrote a function, when a behavior changed, why a decision was made, or what shipped between two releases. Instead of relying only on current `HEAD` files or pull request titles, Falcon runs read-only `git` commands (`log`, `blame`, `diff`, `show`, `grep`, `ls-files`, `ls-tree`, `cat-file`, `rev-parse`, `rev-list`, `shortlog`, `describe`, `reflog`, `name-rev`, `merge-base`, `for-each-ref`, `tag`, and `branch`) directly against a persistent clone of your connected repository holding roughly one year of commit history.
+
+## How to query commit history and blame
+
+1. Ensure your repository is connected under **Integrations → [GitHub](/integrations/github)**.
+2. In web chat, the editor sidebar, or Slack, ask about a file path, function name, commit range, tag, or author.
+3. Click the commit or file citations in Falcon’s reply to inspect the exact commit or diff on GitHub.
+
+## Prompts to try
+
+**Trace authorship and intent (`git blame` and commit log)**
+
+```plaintext
+Who last changed the auth middleware, and what was that commit fixing?
+```
+
+**Compare two releases or tags (`git diff`)**
+
+```plaintext
+What changed between v2.1.0 and v2.2.0, and which docs need updating?
+```
+
+**Hunt down when a regression or config flag was introduced (`git log -S`)**
+
+```plaintext
+Which commit introduced rate limiting on the /api/webhooks route?
+```
