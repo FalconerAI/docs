@@ -1,0 +1,157 @@
+---
+title: Deploy Falconer on-prem
+description: Run a single-tenant Falconer deployment in your own AWS account or GCP project with reviewable infrastructure as code, private networking, and an outbound allowlist you control.
+sidebar:
+  order: 9
+---
+
+# Deploy Falconer on-prem
+
+Deploy Falconer as a self-hosted, single-tenant instance inside your own AWS account or GCP project. Your documents, code, and search index stay inside your cloud account, every infrastructure change ships as reviewable code, and you control the network policy.
+
+```mermaid
+flowchart TD
+    subgraph fal["Falconer delivers"]
+        rel["Image releases<br/>SHA-pinned"]
+        iac["IaC package<br/>CloudFormation or Pulumi"]
+    end
+    subgraph cloud["Your cloud account"]
+        reg["Your container registry"]
+        app["UI + ingest"]
+        data["Postgres, Redis,<br/>OpenSearch, storage"]
+    end
+    users["Your users<br/>and agents"]
+    src["Connected sources"]
+    model["Your model and<br/>embedding endpoints"]
+
+    rel -->|pinned images| reg
+    iac -->|you review and apply| app
+    reg --> app
+    app --> data
+    users <--> app
+    src <--> app
+    app -->|approved egress| model
+```
+
+Self-hosted deployments run the full Falconer platform, including the editor, Knowledge Health checks, and [MCP server](/mcp-and-cli/connect). Every deployment is SOC 2 Type II certified and supports [bring your own model provider key (BYOK)](/set-up/bring-your-own-key). If you want single-tenant isolation without operating the stack yourself, Falconer also offers a managed single-tenant deployment.
+
+## Customer-controlled networking and data flow
+
+Databases, caches, and search clusters sit inside private subnets with no public IP addresses, and nothing is pulled from a public registry at runtime for licensing, telemetry, or automatic updates. Falconer does not support a zero-egress air gap because indexing, semantic search, and source sync make outbound calls to the endpoints on your allowlist:
+
+| Operation | Destination | What is sent | How to keep it in your perimeter |
+| --- | --- | --- | --- |
+| **Indexing and semantic search** | Your embedding provider | Document chunks at index time and search text at query time | Runs under your own cloud project or API key |
+| **Chunk enrichment and answers** | Your model provider (Bedrock, Vertex AI, Anthropic, OpenAI, Fireworks, or an OpenAI-compatible endpoint) | Document chunks for summarization at index time; the question, conversation history, and retrieved passages at answer time | Route to Bedrock or Vertex AI in the same cloud account, or point Falconer at a self-hosted model endpoint on your own GPUs |
+| **Source synchronization** | Your connected tools (GitHub, Slack, Linear, Notion, Confluence) | OAuth API requests to read approved repositories, channels, issues, and pages | Connect to self-hosted instances such as GitHub Enterprise Server or Confluence Data Center over private routes |
+| **OAuth connection broker (optional)** | `falconer.com` | OAuth handshakes and sealed token refreshes for tools like Notion or Linear when you do not register your own OAuth app | Register your own OAuth apps in each tool if you prefer not to route OAuth callbacks through the broker |
+
+> [!NOTE]
+>
+> Event-driven updates from cloud tools such as Slack and GitHub.com post webhooks into your deployment and require an inbound HTTPS route from those providers.
+
+## Deploy on AWS or GCP
+
+Both paths run the same application images and support optional [public docs hosting](/public-docs/overview). To get started, [contact Falconer](https://falconer.com/demo) to allowlist your cloud account or receive the infrastructure package.
+
+<Tabs>
+
+<Tab title="AWS (CloudFormation)">
+
+### Architecture
+
+Falconer deploys into your AWS account as a single CloudFormation stack, either through **AWS Marketplace Quick Launch** or from the CDK repository and template Falconer delivers directly.
+
+- **Compute:** UI runs on ECS Fargate and ingest runs on ECS on EC2 inside private subnets across two Availability Zones.
+- **Data and storage:** Aurora PostgreSQL Serverless v2, ElastiCache Redis, Amazon OpenSearch Service, EFS and S3 for storage, and AWS Secrets Manager for configuration secrets.
+- **Models:** Uses Amazon Bedrock through IAM roles by default, or connects to Anthropic, OpenAI, Fireworks, or a custom model endpoint.
+
+### Prerequisites
+
+- An AWS account, target region, and enough EC2 on-demand vCPU quota for the ingest service.
+- A domain for Falconer with DNS and an AWS Certificate Manager (ACM) certificate.
+- Amazon Bedrock enabled in your region, or API keys for your chosen model provider.
+- A GitHub App and Slack app created in your organizations from Falconer’s manifests.
+
+### Setup steps
+
+<Steps>
+<Step title="Subscribe in AWS Marketplace">
+
+Send Falconer your AWS account ID to be allowlisted, then subscribe to the Falconer listing and container product in AWS Marketplace.
+
+</Step>
+
+<Step title="Launch the CloudFormation stack">
+
+Launch the stack from **AWS Marketplace Quick Launch** with your domain, ACM certificate, and deployment size. Stack creation takes about 30 minutes and pulls pinned images from the AWS Marketplace registry.
+
+</Step>
+
+<Step title="Configure models and integrations">
+
+Add your GitHub App, Slack app, and any external model credentials to the configuration secret in AWS Secrets Manager, then redeploy the services to start initial ingestion.
+
+</Step>
+
+</Steps>
+
+### Upgrades
+
+1. Review the release notes for the new release.
+2. Create and apply a CloudFormation change set with the updated template or release version. ECS rolls out the new containers and the UI service applies database schema migrations on startup.
+
+</Tab>
+
+<Tab title="GCP (Pulumi)">
+
+### Architecture
+
+Falconer deploys into your GCP project using a reviewable Pulumi TypeScript package.
+
+- **Compute:** UI and ingest run as horizontally scalable Cloud Run services.
+- **Data and storage:** Cloud SQL for PostgreSQL, Memorystore for Redis, OpenSearch in your private VPC, Google Cloud Storage (GCS) for file uploads, and Google Secret Manager for secrets.
+- **Models:** Uses Vertex AI in your GCP project by default with no API keys required, or connects to Anthropic, OpenAI, or Fireworks.
+
+### Prerequisites
+
+- A GCP project with billing enabled, a GCS bucket for Pulumi state, and permissions to provision infrastructure.
+- DNS and a TLS certificate for your Falconer domain.
+- Outbound network access to your model provider, connected sources, and the container image registry.
+- A GitHub App and Slack app created in your organizations.
+
+### Setup steps
+
+<Steps>
+<Step title="Prepare the GCP project">
+
+Send your GCP project number to Falconer so your compute service account can pull pinned images, then initialize your Pulumi state bucket with the Pulumi package Falconer delivers.
+
+</Step>
+
+<Step title="Deploy the infrastructure">
+
+Review the Pulumi code and run `pulumi up` to provision the VPC, data stores, and Cloud Run services.
+
+</Step>
+
+<Step title="Configure models and integrations">
+
+Store your GitHub App, Slack app, and model provider settings in Google Secret Manager, then redeploy to run the initial ingestion.
+
+</Step>
+
+</Steps>
+
+### Upgrades
+
+1. Update the image tag in your Pulumi stack configuration.
+2. Run `pulumi up`. Cloud Run deploys new revisions and the UI service applies database schema migrations on startup.
+
+</Tab>
+
+</Tabs>
+
+## Operations after handoff
+
+Once your deployment is live, your team operates the cloud environment, including credentials, network rules, monitoring, backups, disaster recovery, and applying updates on your schedule. Falconer publishes monthly stable releases and critical security patches with upgrade and rollback instructions.
