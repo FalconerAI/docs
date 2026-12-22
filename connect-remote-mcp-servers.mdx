@@ -1,0 +1,32 @@
+# Connect remote MCP servers
+
+Connect Falcon to external systems over the Model Context Protocol (MCP) so it can query live analytics, inspect payment records, check error traces, or look up public posts during a conversation. You can pick from 31 curated hosted servers, including **PostHog**, **Stripe**, **X**, **Sentry**, **HubSpot**, **Attio**, **Vercel**, **Datadog**, **Cloudflare**, **Supabase**, **Neon**, and **Notion**, or connect any custom remote HTTP MCP server by URL.
+
+## How to connect and use a remote MCP server
+
+1. Ask Falcon in chat to connect the tool (for example, `Connect PostHog`), or go to **Integrations** and select the server from the MCP list or enter a **Custom MCP server** URL.
+2. Click **Connect** on the card in chat (or on the Integrations page) and complete the browser OAuth flow with your account.
+3. Optionally share your MCP connection with your organization from **Integrations** so teammates can run queries through it without configuring their own credentials (shared connections expose only read-only tools by default and disable write and unlabeled tools until you enable them, and Falcon notes whose access it used).
+4. Ask Falcon a question that combines the MCP server’s live tools with your Falconer docs and code.
+
+## Prompts to try
+
+**PostHog: query funnels, insights, and feature flags**
+
+```plaintext
+Check our PostHog signup funnel for the last 14 days and compare the drop-off step against @Onboarding Spec.
+```
+
+**Stripe: inspect subscriptions, invoices, and payment status**
+
+```plaintext
+Look up Acme Corp's latest failed invoice in Stripe and draft a reply using @Billing Policy.
+```
+
+**X: search public posts and user feedback**
+
+```plaintext
+Search X for mentions of our latest release and check which issues are missing from @Troubleshooting.
+```
+
+See [Connect integrations with Falcon](/connect-integrations-with-falcon) and [Integrations](/integrations) for the full list of supported connections.
