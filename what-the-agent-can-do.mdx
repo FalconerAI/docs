@@ -1,0 +1,14 @@
+# What the agent can do
+
+Falcon is the AI agent built into Falconer. Beyond answering questions and editing the document you have open, Falcon can edit any document from home chat, query your repository’s commit history, drive a live browser to test flows and record demos, search indexed public websites, call external tools through remote MCP servers, and fan out work across parallel subtasks.
+
+## Capability reference
+
+| Capability | Where it works | Prerequisites | Result |
+| --- | --- | --- | --- |
+| [Edit documents from home chat](/edit-documents-from-home-chat) | Web chat ([falconer.com/home](https://falconer.com/home)), editor sidebar, Slack | Edit access on the target Falconer documents | Snapshots a new revision, applies title and description updates immediately, and saves content and table edits as inline diff suggestions in web chat (or applies them directly when auto-accept is on); in Slack, follows your organization’s Slack document update mode |
+| [Query git history](/query-git-history) | Web chat, editor sidebar, Slack, MCP (`git_raw` and `ask_falcon`) | Connected [GitHub](/integrations/github) repository | Cited answers with commit SHAs, authors, dates, blames, and release diffs from a persistent repository clone |
+| [Automate a browser](/automate-a-browser) | Web chat, editor sidebar | None for public URLs; a [dev environment](/set-up-dev-environments) for `http://localhost` previews | Live page actions, screenshots, and up to 90-second recorded video clips with an animated cursor |
+| [Index public websites](/Websites) | Web chat, editor sidebar, Slack, MCP, Knowledge Health | Connected site under **Integrations → [Websites](/Websites)** (Owner role, Cloud deployment) | Cited answers and Knowledge Health findings across public docs, changelogs, and partner sites |
+| [Connect remote MCP servers](/connect-remote-mcp-servers) | Web chat, editor sidebar, Slack | Personal OAuth sign-in or an organization-shared MCP connection | Live tool calls against external systems such as PostHog, Stripe, X, Sentry, and Vercel |
+| [Run parallel subtasks](/run-parallel-subtasks) | Web chat, editor sidebar | A multi-part request that splits into independent lookups or per-item tasks | Up to 8 parallel sub-agents running at once, with live status chips and synthesized reports |
